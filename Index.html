@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sommaire général – HVDC : L'Odyssée Électrique</title>
+    <!-- MathJax pour les formules -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #eef2f5 0%, #dce6ef 100%);
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e466e;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+        .print-btn:hover { background: #2c7cb6; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #1e466e, #2c7cb6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #4a627a;
+            margin-bottom: 2rem;
+        }
+        .author {
+            background: #eef2f7;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #2c5a7a;
+        }
+        .chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        .chapter-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid #e0e7ef;
+        }
+        .chapter-item:hover {
+            transform: translateX(8px);
+            background: #eef2fc;
+            border-color: #2c7cb6;
+        }
+        .chapter-item a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1e466e;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .chapter-item a i {
+            font-size: 1.3rem;
+            color: #2c7cb6;
+        }
+        .chapter-desc {
+            font-size: 0.85rem;
+            color: #5f7f9e;
+            margin-top: 0.3rem;
+            margin-left: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f0fa;
+            color: #1e466e;
+        }
+        .formula-box {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 0.8rem 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c86a3;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 1cm; max-width: 100%; }
+            .print-btn { display: none; }
+            .chapter-item { break-inside: avoid; }
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="container">
+    <h1>⚡ HVDC : L'Odyssée Électrique</h1>
+    <div class="subtitle">De la Haute Tension Alternative à la Haute Tension Continue – Conception, exploitation, maintenance et perspectives</div>
+    <div class="author">
+        <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+        <i class="fas fa-envelope"></i> a.tsamda@gmail.com – 
+        <i class="fab fa-linkedin"></i> @tsamda
+    </div>
+
+    <h2>📖 Sommaire général des 7 chapitres</h2>
+    <div class="chapter-list">
+        <div class="chapter-item">
+            <a href="Chap01.html"><i class="fas fa-bolt"></i> Chapitre 01 – Introduction aux postes de conversion HTA/HTCC</a>
+            <div class="chapter-desc">Justification économique, architecture générale, topologies (monopôle, bipôle, back-to-back, MTDC), premières notes de terrain.</div>
+        </div>
+        <div class="chapter-item">
+            <a href="Chap02.html"><i class="fas fa-microchip"></i> Chapitre 02 – Composants principaux</a>
+            <div class="chapter-desc">Transformateur de conversion, vannes LCC (thyristors), vannes VSC/MMC, selfs de lissage, filtres AC/DC, refroidissement, disjoncteurs DC, parafoudres – fiches techniques.</div>
+        </div>
+        <div class="chapter-item">
+            <a href="Chap03.html"><i class="fas fa-drafting-compass"></i> Chapitre 03 – Conception pratique et dimensionnement</a>
+            <div class="chapter-desc">Dimensionnement des transformateurs, choix LCC vs VSC, calcul des selfs, dimensionnement des filtres harmoniques, calcul des pertes, mise à la terre, coordination des isolations.</div>
+        </div>
+        <div class="chapter-item">
+            <a href="Chap04.html"><i class="fas fa-play-circle"></i> Chapitre 04 – Mise en service et essais</a>
+            <div class="chapter-desc">Préparation, vérifications d’isolement, test des fibres optiques, mise sous tension progressive, essais de défaut simulé, instruments de mesure, documentation et formation.</div>
+        </div>
+        <div class="chapter-item">
+            <a href="Chap05.html"><i class="fas fa-tools"></i> Chapitre 05 – Exploitation et maintenance</a>
+            <div class="chapter-desc">Principes d’exploitation, maintenance préventive (calendrier), maintenance conditionnelle (DGA, thermographie, analyse vibratoire), maintenance corrective, gestion des pièces de rechange, formation.</div>
+        </div>
+        <div class="chapter-item">
+            <a href="Chap06.html"><i class="fas fa-bug"></i> Chapitre 06 – Dépannage avancé et analyse de défauts</a>
+            <div class="chapter-desc">Principes généraux, analyse des enregistreurs de défauts, défauts de commutation LCC, défauts internes des vannes, arcs DC, surtensions, défauts transformateurs/selfs, systèmes auxiliaires, arbres de décision.</div>
+        </div>
+        <div class="chapter-item">
+            <a href="Chap07.html"><i class="fas fa-globe"></i> Chapitre 07 – Normes, études de cas et perspectives</a>
+            <div class="chapter-desc">Synthèse bibliographique internationale (Chine, Amérique, Japon, Europe), projets emblématiques (Itaipu, NorNed, Zhangbei, Sun Cable), perspectives IA, jumeaux numériques, MTDC maillés.</div>
+        </div>
+    </div>
+
+    <!-- ==================== ANNEXE 1 : ABRÉVIATIONS ==================== -->
+    <h2>📚 Annexe A – Liste complète des abréviations (7 chapitres)</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem;">
+        <div style="flex: 1; min-width: 220px;">
+            <strong>AC</strong> : Alternating Current<br>
+            <strong>DC</strong> : Direct Current<br>
+            <strong>HVDC</strong> : High Voltage Direct Current<br>
+            <strong>HTCC</strong> : Haute Tension Courant Continu<br>
+            <strong>HTA</strong> : Haute Tension Alternative<br>
+            <strong>LCC</strong> : Line Commutated Converter<br>
+            <strong>VSC</strong> : Voltage Source Converter<br>
+            <strong>MMC</strong> : Modular Multilevel Converter<br>
+            <strong>IGBT</strong> : Insulated Gate Bipolar Transistor<br>
+            <strong>LTT</strong> : Light Triggered Thyristor<br>
+            <strong>BOD</strong> : Breakover Diode<br>
+            <strong>THD</strong> : Total Harmonic Distortion<br>
+            <strong>MTDC</strong> : Multi-Terminal Direct Current<br>
+            <strong>GIC</strong> : Geomagnetically Induced Current
+        </div>
+        <div style="flex: 1; min-width: 220px;">
+            <strong>DGA</strong> : Dissolved Gas Analysis<br>
+            <strong>GIS</strong> : Gas Insulated Switchgear<br>
+            <strong>STATCOM</strong> : Static Synchronous Compensator<br>
+            <strong>BIL</strong> : Basic Insulation Level<br>
+            <strong>SIL</strong> : Switching Impulse Level<br>
+            <strong>SCC</strong> : Short-Circuit Capacity<br>
+            <strong>ODAF</strong> : Oil Directed Air Forced<br>
+            <strong>ONAN</strong> : Oil Natural Air Natural<br>
+            <strong>MTTR</strong> : Mean Time To Repair<br>
+            <strong>MTBF</strong> : Mean Time Between Failures<br>
+            <strong>SCADA</strong> : Supervisory Control And Data Acquisition<br>
+            <strong>RTU</strong> : Remote Terminal Unit<br>
+            <strong>FAT</strong> : Factory Acceptance Test<br>
+            <strong>SAT</strong> : Site Acceptance Test
+        </div>
+        <div style="flex: 1; min-width: 220px;">
+            <strong>IEC</strong> : International Electrotechnical Commission<br>
+            <strong>IEEE</strong> : Institute of Electrical and Electronics Engineers<br>
+            <strong>CIGRÉ</strong> : Conseil International des Grands Réseaux Électriques<br>
+            <strong>NERC</strong> : North American Electric Reliability Corporation<br>
+            <strong>DOE</strong> : Department of Energy (USA)<br>
+            <strong>NEDO</strong> : New Energy and Industrial Technology Development Organization (Japon)<br>
+            <strong>ENTSO-E</strong> : European Network of Transmission System Operators for Electricity<br>
+            <strong>GB/T</strong> : Norme nationale chinoise<br>
+            <strong>JESC</strong> : Japan Electrical Safety & Environmental Technology Laboratories<br>
+            <strong>CENELEC</strong> : Comité Européen de Normalisation Électrotechnique
+        </div>
+    </div>
+
+    <!-- ==================== ANNEXE 2 : FORMULES ==================== -->
+    <h2>📐 Annexe B – Toutes les formules utilisées dans les 7 chapitres</h2>
+    <p>Chaque formule est accompagnée de la signification de ses symboles. Les numéros renvoient aux chapitres d’origine.</p>
+
+    <div class="formula-box">
+        <strong>1. Puissance maximale en HVAC (chap. 1)</strong><br>
+        \[
+        P_{\text{max AC}} = \frac{V_1 V_2}{X} \sin \delta
+        \]
+        <em>V₁, V₂</em> : tensions efficaces aux extrémités (V) ; <em>X</em> : réactance totale (Ω) ; <em>δ</em> : angle de transport (rad).
+    </div>
+
+    <div class="formula-box">
+        <strong>2. Puissance en HVDC (chap. 1)</strong><br>
+        \[
+        P_{dc} = U_{dc} I_{dc}
+        \]
+        <em>U<sub>dc</sub></em> : tension continue (V) ; <em>I<sub>dc</sub></em> : courant continu (A).
+    </div>
+
+    <div class="formula-box">
+        <strong>3. Tension à vide d’un pont LCC 6 pulsations (chap. 1, 2)</strong><br>
+        \[
+        U_{di0} = \frac{3\sqrt{2}}{\pi} V_{LL} \approx 1,35 V_{LL}
+        \]
+        <em>V<sub>LL</sub></em> : tension efficace ligne‑ligne secondaire (V).
+    </div>
+
+    <div class="formula-box">
+        <strong>4. Tension moyenne en charge (chap. 1, 2)</strong><br>
+        \[
+        U_d = U_{di0} \cos\alpha - \frac{3}{\pi} X_c I_d
+        \]
+        <em>α</em> : angle d’amorçage (rad) ; <em>X<sub>c</sub></em> : réactance de commutation (Ω) ; <em>I<sub>d</sub></em> : courant DC (A).
+    </div>
+
+    <div class="formula-box">
+        <strong>5. Puissance réactive consommée par un LCC (chap. 1, 3)</strong><br>
+        \[
+        Q_{ac} = P_{dc} \tan\varphi,\quad \cos\varphi \approx \cos\alpha
+        \]
+        <em>φ</em> : déphasage fondamental ; <em>P<sub>dc</sub></em> : puissance active DC (W).
+    </div>
+
+    <div class="formula-box">
+        <strong>6. Inductance minimale de lissage (chap. 1, 2, 3)</strong><br>
+        \[
+        L_{min} \approx \frac{0,06 \cdot U_{di0}}{f \cdot I_{d\_nom}}
+        \]
+        <em>f</em> : fréquence réseau (Hz) ; <em>I<sub>d_nom</sub></em> : courant DC nominal (A).
+    </div>
+
+    <div class="formula-box">
+        <strong>7. Pertes par thyristor (chap. 2)</strong><br>
+        \[
+        P_{thy} = V_T I_{moy} + R_T I_{rms}^2
+        \]
+        <em>V<sub>T</sub></em> : chute de tension directe (V) ; <em>I<sub>moy</sub></em> : courant moyen (A) ; <em>R<sub>T</sub></em> : résistance dynamique (Ω) ; <em>I<sub>rms</sub></em> : courant efficace (A).
+    </div>
+
+    <div class="formula-box">
+        <strong>8. Puissance apparente du transformateur de conversion (chap. 2, 3)</strong><br>
+        \[
+        S = \frac{\pi}{3} \cdot \frac{P_{dc}}{\cos\alpha}
+        \]
+    </div>
+
+    <div class="formula-box">
+        <strong>9. Filtre monobande – inductance d’accord (chap. 2, 3)</strong><br>
+        \[
+        L = \frac{1}{(2\pi f_h)^2 C}
+        \]
+        <em>f<sub>h</sub></em> : fréquence de l’harmonique (Hz) ; <em>C</em> : capacité (F).
+    </div>
+
+    <div class="formula-box">
+        <strong>10. Puissance réactive d’un filtre (chap. 2, 3)</strong><br>
+        \[
+        Q_f = \frac{V^2}{X_C} = V^2 \cdot 2\pi f C
+        \]
+        <em>V</em> : tension efficace (V) ; <em>X<sub>C</sub></em> : réactance capacitive (Ω) ; <em>f</em> : fréquence fondamentale (Hz).
+    </div>
+
+    <div class="formula-box">
+        <strong>11. Angle d’extinction γ (chap. 6)</strong><br>
+        \[
+        \gamma = \arccos\left(\cos\alpha - \frac{2 X_c I_d}{U_{di0}}\right)
+        \]
+    </div>
+
+    <div class="formula-box">
+        <strong>12. Taux de distorsion harmonique (chap. 4, 6)</strong><br>
+        \[
+        THD = \frac{\sqrt{\sum_{h=2}^{50} V_h^2}}{V_1}
+        \]
+        <em>V<sub>h</sub></em> : tension efficace de l’harmonique de rang <em>h</em> ; <em>V<sub>1</sub></em> : fondamental.
+    </div>
+
+    <div class="formula-box">
+        <strong>13. Résistance d’une électrode linéaire (chap. 3)</strong><br>
+        \[
+        R = \frac{\rho}{2\pi L} \ln\left(\frac{4L}{d}\right)
+        \]
+        <em>ρ</em> : résistivité du sol (Ω·m) ; <em>L</em> : longueur (m) ; <em>d</em> : diamètre (m).
+    </div>
+
+    <div class="formula-box">
+        <strong>14. Tension de test diélectrique d’un thyristor (chap. 5)</strong><br>
+        \[
+        U_{test} = 1,2 \times V_{DRM}
+        \]
+        <em>V<sub>DRM</sub></em> : tension de blocage répétitive (V).
+    </div>
+
+    <div class="formula-box">
+        <strong>15. Courant moyen et efficace dans un thyristor (chap. 2)</strong><br>
+        \[
+        I_{moy} = \frac{I_d}{3}, \qquad I_{rms} = I_d \sqrt{\frac{2}{3}}
+        \]
+    </div>
+
+    <div class="note">
+        <i class="fas fa-info-circle"></i> <strong>Remarque :</strong> Les valeurs numériques des formules sont illustrées par des exemples concrets dans chaque chapitre (poste 1000 MW, ±500 kV, 2000 A).
+    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> Sommaire général – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : a.tsamda@gmail.com – LinkedIn @tsamda<br>
+        Les fichiers des chapitres sont nommés <strong>Chap01.html</strong> à <strong>Chap07.html</strong> et doivent se trouver dans le même répertoire.
+    </footer>
+</div>
+</body>
+</html>

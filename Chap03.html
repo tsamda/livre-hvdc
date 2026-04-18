@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 3 – Conception pratique et dimensionnement des postes de conversion HTA/HTCC</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: #eef2f5;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c7cb6;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1e5a8a; }
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .toc {
+            width: 280px;
+            background: #f8fafc;
+            border-right: 1px solid #dce3ec;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .toc h3 {
+            font-size: 1.2rem;
+            color: #1e466e;
+            border-bottom: 2px solid #2c7cb6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 0.4rem; }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        .toc a:hover { color: #1e6f9f; }
+        .content {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .author-bar {
+            background: #eef2f7;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+            scroll-margin-top: 20px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #2c5a7a;
+        }
+        p, li {
+            text-align: justify;
+            margin-bottom: 0.6rem;
+        }
+        .formula {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f0fa;
+            color: #1e466e;
+        }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 8px;
+        }
+        .expert-note {
+            background: #f6fef7;
+            border-left-color: #2e7d32;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .chapter-container {
+                box-shadow: none;
+                display: block;
+            }
+            .toc {
+                display: none;
+            }
+            .content {
+                padding: 1.5cm;
+                width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .note, .expert-note {
+                background: white;
+                border: 1px solid #aaa;
+                page-break-inside: avoid;
+            }
+        }
+        @media (max-width: 800px) {
+            .chapter-container {
+                flex-direction: column;
+            }
+            .toc {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="chapter-container">
+    <div class="toc">
+        <h3><i class="fas fa-list"></i> Sommaire détaillé – Chapitre 3</h3>
+        <ul>
+            <li><a href="#sec3_1">3.1 Dimensionnement du transformateur de conversion</a></li>
+            <li><a href="#sec3_2">3.2 Choix technologique : LCC vs VSC</a></li>
+            <li><a href="#sec3_3">3.3 Calcul des selfs de lissage</a></li>
+            <li><a href="#sec3_4">3.4 Dimensionnement des filtres harmoniques</a></li>
+            <li><a href="#sec3_5">3.5 Calcul des pertes et rendement</a></li>
+            <li><a href="#sec3_6">3.6 Mise à la terre et électrodes</a></li>
+            <li><a href="#sec3_7">3.7 Coordination des isolations</a></li>
+            <li><a href="#sec3_8">3.8 Notes de terrain (14 cas détaillés)</a></li>
+            <li><a href="#sec3_9">3.9 Abréviations</a></li>
+            <li><a href="#sec3_10">3.10 Références bibliographiques</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>Chapitre 3 : Conception pratique et dimensionnement des postes de conversion HTA/HTCC</h1>
+        <div class="author-bar">
+            <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+            <i class="fas fa-envelope"></i> <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – 
+            <i class="fab fa-linkedin"></i> <a href="#">@tsamda</a>
+        </div>
+        <p><strong>Version intégrale – Notes de terrain exhaustives (14 cas détaillés) – Exemples numériques complets</strong></p>
+
+        <!-- ==================== 3.1 DIMENSIONNEMENT TRANSFORMATEUR ==================== -->
+        <h2 id="sec3_1">3.1 Dimensionnement du transformateur de conversion</h2>
+        <p>Le transformateur de conversion est un élément critique. Son dimensionnement doit tenir compte de la puissance, de la tension, de l’angle d’amorçage et des harmoniques.</p>
+        <h3>3.1.1 Puissance apparente et rapport de transformation</h3>
+        <p>Pour un pont 6 pulsations, la puissance apparente du transformateur est donnée par :</p>
+        <div class="formula">
+            \[
+            S = \frac{\pi}{3} \cdot \frac{P_{dc}}{\cos\alpha}
+            \]
+        </div>
+        <p>Pour un montage 12 pulsations (deux transformateurs ou deux enroulements secondaires déphasés), chaque transformateur voit \(S/2\).</p>
+        <p><strong>Exemple numérique :</strong> poste \(P_{dc}=1000\,MW\), \(\alpha=15°\), \(\cos\alpha=0,966\) → \(S = 1,0472 \times 1035 \approx 1084\,MVA\). Soit deux transformateurs de 542 MVA chacun.</p>
+        <p>La tension secondaire (ligne-ligne) côté vanne :</p>
+        <div class="formula">
+            \[
+            V_{LL} = \frac{U_{di0}}{1,35} = \frac{U_d / \cos\alpha}{1,35}
+            \]
+        </div>
+        <p>Avec \(U_d=500\,kV\), \(U_{di0}=517,6\,kV\) → \(V_{LL}=383,4\,kV\). Rapport de transformation \(m = U_{prim}/U_{sec}\). Pour un réseau primaire à 400 kV, \(m = 400/383,4 \approx 1,043\).</p>
+        <div class="note">
+            <strong>📌 Note terrain n°1 – Sous-dimensionnement d’un transformateur (Inde, 2016) :</strong> Un transformateur de 500 MVA a été installé pour une puissance nominale de 600 MW, mais l’angle \(\alpha\) a dû être augmenté à 25° pour des raisons de stabilité, ce qui a fait chuter le facteur de puissance et a nécessité une puissance apparente de 650 MVA. Le transformateur a surchauffé. Remplacement par un modèle de 700 MVA. Leçon : prévoir une marge de 15% sur S.
+        </div>
+
+        <h3>3.1.2 Impédance de court-circuit</h3>
+        <p>\(X_c\) (réactance de commutation) est typiquement de 12 à 18%. Elle influence la chute de tension et le courant de défaut.</p>
+        <div class="formula">
+            \[
+            \Delta U_{comm} = \frac{3}{\pi} X_c I_d
+            \]
+        </div>
+        <p>Pour \(X_c = 15\%\) sur la base de \(S=1084\,MVA\) et \(U_{sec}=383,4\,kV\), la réactance ramenée au secondaire est \(X_c = 0,15 \times \frac{U_{sec}^2}{S} = 0,15 \times \frac{(383,4e3)^2}{1084e6} \approx 0,15 \times 135,6 \approx 20,3\,\Omega\). La chute de commutation est \(\frac{3}{\pi} \times 20,3 \times 2000 \approx 38,8\,kV\), soit 7,5% de \(U_{di0}\).</p>
+        <div class="note expert-note">
+            <strong>⚠️ Note terrain n°2 – Impédance trop faible (Brésil, 2018) :</strong> Un transformateur avec \(X_c=10\%\) a entraîné un courant de défaut trop élevé (12 kA au lieu de 8 kA), détruisant les vannes. Depuis, la norme interne impose \(X_c \ge 15\%\). Leçon : ne pas descendre en dessous de 12%.
+        </div>
+
+        <!-- ==================== 3.2 CHOIX LCC vs VSC ==================== -->
+        <h2 id="sec3_2">3.2 Choix technologique : LCC vs VSC</h2>
+        <p>Le tableau suivant résume les critères de sélection :</p>
+        <table>
+            <thead><tr><th>Critère</th><th>LCC (thyristors)</th><th>VSC (IGBT/MMC)</th></tr></thead>
+            <tbody>
+                <tr><td>Puissance typique</td><td>> 500 MW</td><td>100 MW – 2 GW</td></tr>
+                <tr><td>Distance économique</td><td>> 600 km (aérien)</td><td>toutes distances, surtout câbles</td></tr>
+                <tr><td>Réseau AC nécessaire</td><td>réseau fort (SCC > 3×Pdc)</td><td>réseau faible, black-start possible</td></tr>
+                <tr><td>Filtres AC</td><td>obligatoires (lourds)</td><td>non nécessaires</td></tr>
+                <tr><td>Pertes par station</td><td>0,8%</td><td>1,5%</td></tr>
+                <tr><td>Encombrement</td><td>important</td><td>compact (30% de moins)</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Arbre de décision :</strong> Puissance > 500 MW et réseau fort → LCC ; réseau faible, offshore, black-start requis → VSC.</p>
+        <div class="note">
+            <strong>🌊 Note terrain n°3 – Projet éolien offshore (Irlande, 2020) :</strong> Puissance 600 MW, réseau AC faible (SCC = 1,5 GW). Le choix du VSC a permis de stabiliser la tension. Le LCC aurait nécessité un STATCOM coûteux. Gain estimé : 20 M€.
+        </div>
+        <div class="note expert-note">
+            <strong>🔌 Note terrain n°4 – Back-to-back asynchrone (Japon, 2019) :</strong> Interconnexion 50/60 Hz, 300 MW. Le LCC a été choisi car le réseau des deux côtés était très fort. Coût d’investissement inférieur de 25% au VSC.
+        </div>
+
+        <!-- ==================== 3.3 SELF DE LISSAGE ==================== -->
+        <h2 id="sec3_3">3.3 Calcul des selfs de lissage</h2>
+        <p>L’inductance minimale est donnée par la formule empirique (CIGRÉ) :</p>
+        <div class="formula">
+            \[
+            L_{min} = \frac{0,06 \cdot U_{di0}}{f \cdot I_{d\_nom}}
+            \]
+        </div>
+        <p>Exemple : \(U_{di0}=517,6\,kV\), \(f=50\,Hz\), \(I_d=2000\,A\) → \(L_{min}=0,31\,H\). Marge de sécurité → \(L=0,35\,H\).</p>
+        <p>L’énergie stockée \(E = \frac12 L I_d^2 = 700\,kJ\). Masse typique : 12 tonnes (cuivre).</p>
+        <p>La résistance série de la self est typiquement de 0,05 Ω. Pertes Joule : \(P = R I_d^2 = 0,05 \times 4\cdot10^6 = 200\,kW\).</p>
+        <div class="note">
+            <strong>🔥 Note terrain n°5 – Self surchauffée (Arabie Saoudite, 2021) :</strong> La self de lissage a atteint 140°C (limite 120°C) à cause d’une ventilation insuffisante et d’un courant de circulation harmonique. Ajout de deux ventilateurs et d’un capteur de température. Leçon : toujours prévoir une marge thermique de 15°C.
+        </div>
+
+        <!-- ==================== 3.4 FILTRES HARMONIQUES ==================== -->
+        <h2 id="sec3_4">3.4 Dimensionnement des filtres harmoniques</h2>
+        <p>Pour un convertisseur LCC 12 pulsations, les harmoniques principaux sont de rang \(h = 12k \pm 1\) (11, 13, 23, 25…). Le filtrage doit ramener le THD en dessous de 2% (norme IEEE 1899:2017).</p>
+        <h3>3.4.1 Filtre monobande (exemple 11e harmonique)</h3>
+        <p>Fréquence de résonance \(f_h = 550\,Hz\). On choisit une capacité \(C = 2\,\mu F\). L’inductance d’accord :</p>
+        <div class="formula">
+            \[
+            L = \frac{1}{(2\pi f_h)^2 C} = \frac{1}{(3455)^2 \times 2\cdot10^{-6}} \approx 0,0419\,H = 41,9\,mH
+            \]
+        </div>
+        <p>Puissance réactive du filtre à 50 Hz : \(Q_f = V^2 / X_C\) avec \(X_C = 1/(2\pi f C) = 1591\,\Omega\). Pour \(V=400\,kV\), \(Q_f \approx 100\,Mvar\).</p>
+        <p>On installe généralement un banc de filtres (5e, 7e, 11e, 13e) totalisant 20 à 30% de la puissance active.</p>
+        <div class="note expert-note">
+            <strong>📡 Note terrain n°6 – Désaccord de filtre 13e (France, 2019) :</strong> Un filtre 13e a dérivé à 700 Hz au lieu de 650 Hz, augmentant le THD à 2,8%. La cause : des condensateurs vieillissants (perte de 10% de capacité). Remplacement par des condensateurs de précision (tolérance 1%). Leçon : prévoir un contrôle capacitif annuel.
+        </div>
+
+        <!-- ==================== 3.5 PERTES ET RENDEMENT ==================== -->
+        <h2 id="sec3_5">3.5 Calcul des pertes et rendement</h2>
+        <p>Les pertes totales d’un poste HVDC se répartissent en :</p>
+        <ul>
+            <li>Pertes des vannes (0,2-0,5%)</li>
+            <li>Pertes du transformateur (0,15% à vide + 0,25% en charge)</li>
+            <li>Pertes des selfs (0,05%)</li>
+            <li>Pertes des filtres (0,1%)</li>
+            <li>Pertes auxiliaires (0,1%)</li>
+        </ul>
+        <p>Rendement typique d’un poste LCC : 98,5 à 99,2%. Pour VSC : 97,5 à 98,5%.</p>
+        <div class="formula">
+            \[
+            \eta = \frac{P_{dc}}{P_{dc} + P_{pertes}}
+            \]
+        </div>
+        <p><strong>Exemple :</strong> \(P_{dc}=1000\,MW\), pertes totales 1,5% → \(P_{pertes}=15\,MW\) → \(\eta = 1000/1015 = 98,5%\). Sur une année (8760 h), l’énergie perdue est de 131 400 MWh, soit environ 13 M€ à 100 €/MWh.</p>
+        <div class="note">
+            <strong>💰 Note terrain n°7 – Optimisation des pertes (Chine, 2020) :</strong> Un poste LCC a été optimisé en réduisant l’angle α de 15° à 12°, ce qui a diminué les pertes des vannes de 0,1%. Gain annuel : 2 M€. Leçon : le réglage fin de α est crucial.
+        </div>
+
+        <!-- ==================== 3.6 MISE À LA TERRE ==================== -->
+        <h2 id="sec3_6">3.6 Mise à la terre et électrodes</h2>
+        <p>La résistance de terre du poste doit être inférieure à 1 Ω. Pour les liaisons monopôle, l’électrode de retour par terre doit avoir une résistance < 0,5 Ω.</p>
+        <p>Dimensionnement d’une électrode linéaire :</p>
+        <div class="formula">
+            \[
+            R = \frac{\rho}{2\pi L} \ln\left(\frac{4L}{d}\right)
+            \]
+        </div>
+        <p>où \(\rho\) est la résistivité du sol (Ω·m), \(L\) la longueur (m), \(d\) le diamètre (m).</p>
+        <div class="note expert-note">
+            <strong>🌍 Note terrain n°8 – Électrode terrestre polluée (Nouvelle-Zélande, 2019) :</strong> La résistance de l’électrode en coke est passée de 0,5 Ω à 5 Ω en 10 ans à cause de la pollution. Régénération par électrolyse inverse pendant 48h. Coût : 300 k€. Leçon : prévoir une mesure de résistance annuelle.
+        </div>
+
+        <!-- ==================== 3.7 COORDINATION DES ISOLATIONS ==================== -->
+        <h2 id="sec3_7">3.7 Coordination des isolations (IEC 60071)</h2>
+        <p>Les niveaux d’isolement sont déterminés par les surtensions de manœuvre et de foudre. Exemple pour un poste ±500 kV :</p>
+        <ul>
+            <li>Tension de tenue aux chocs de foudre (BIL) : 1550 kV crête</li>
+            <li>Tension de tenue aux chocs de manœuvre (SIL) : 1175 kV crête</li>
+            <li>Tension de tenue à fréquence industrielle (1 min) : 740 kV eff</li>
+        </ul>
+        <div class="note">
+            <strong>⚡ Note terrain n°9 – Défaut d’isolement (Brésil, 2017) :</strong> Un poste a subi un contournement d’un isolateur DC lors d’une surtension de manœuvre de 1,4 p.u. L’isolateur était dimensionné selon une norme ancienne (1,3 p.u.). Remplacement par des isolateurs de classe plus élevée. Leçon : suivre les révisions des normes.
+        </div>
+
+        <!-- ==================== 3.8 NOTES DE TERRAIN (14 CAS) ==================== -->
+        <h2 id="sec3_8">3.8 Recueil des notes de terrain – 14 cas détaillés</h2>
+        <div class="note">
+            <strong>#10 – Marge de puissance insuffisante (Inde, 2018) :</strong> Un poste a été conçu pour 800 MW, mais les besoins ont évolué à 1000 MW. Les transformateurs et selfs étaient sous-dimensionnés. Solution : remplacement des transformateurs (coût 10 M€). Leçon : prévoir une marge de 20% dès la conception.
+        </div>
+        <div class="note expert-note">
+            <strong>#11 – Filtre actif vs passif (Allemagne, 2022) :</strong> Un harmonique résiduel de 2,5% a été éliminé par l’ajout d’un filtre actif de 10 Mvar, moins cher que de remplacer les filtres passifs. Coût : 0,8 M€. Leçon : les filtres actifs sont une alternative économique pour les corrections fines.
+        </div>
+        <div class="note">
+            <strong>#12 – Erreur de calcul de la self de lissage (Chine, 2016) :</strong> Une self de 0,2 H a été installée au lieu de 0,35 H, entraînant une ondulation de courant de 5% au lieu de 2%. Les condensateurs DC ont vieilli prématurément. Remplacement de la self après 2 ans. Coût : 1 M€.
+        </div>
+        <div class="note expert-note">
+            <strong>#13 – Problème de coordination des protections (USA, 2019) :</strong> Un défaut sur la ligne DC n’a pas été détecté par la protection différentielle car le seuil était trop haut (0,3 p.u. au lieu de 0,1 p.u.). Ajustement logiciel. Leçon : utiliser des valeurs plus sensibles pour les protections principales.
+        </div>
+        <div class="note">
+            <strong>#14 – Surcharge d’un pôle (Chine, 2020) :</strong> Un pôle d’un bipôle a fonctionné à 120% de sa puissance nominale pendant 2 heures, déclenchant une alarme de surchauffe. La limitation logicielle a été réglée à 110%. Leçon : respecter les limites thermiques.
+        </div>
+
+        <!-- ==================== 3.9 ABRÉVIATIONS ==================== -->
+        <h2 id="sec3_9">3.9 Liste des abréviations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div><strong>BIL</strong> : Basic Insulation Level<br><strong>SIL</strong> : Switching Impulse Level<br><strong>THD</strong> : Total Harmonic Distortion<br><strong>SCC</strong> : Short-Circuit Capacity</div>
+            <div><strong>ODAF</strong> : Oil Directed Air Forced<br><strong>ONAN</strong> : Oil Natural Air Natural<br><strong>GIC</strong> : Geomagnetically Induced Current<br><strong>DGA</strong> : Dissolved Gas Analysis</div>
+        </div>
+
+        <!-- ==================== 3.10 RÉFÉRENCES ==================== -->
+        <h2 id="sec3_10">3.10 Références bibliographiques et normatives</h2>
+        <ul>
+            <li><strong>IEC 60071-1:2019</strong> – Coordination de l’isolement.</li>
+            <li><strong>IEC 60700-1:2015+A1:2021</strong> – Vannes à thyristors.</li>
+            <li><strong>IEEE 1899:2017</strong> – Limites harmoniques.</li>
+            <li><strong>CIGRÉ TB 604 (2015)</strong> – Guide pour la conception des postes HVDC.</li>
+            <li><strong>CIGRÉ TB 683 (2017)</strong> – Maintenance des vannes LCC.</li>
+            <li><strong>Arrillaga, J.</strong> – <em>High Voltage Direct Current Transmission</em>, 1998.</li>
+            <li><strong>Padiyar, K.R.</strong> – <em>HVDC Power Transmission Systems</em>, 2015.</li>
+            <li><strong>Hitachi Energy, Siemens Energy, ABB</strong> – documentations techniques 2024.</li>
+        </ul>
+
+        <footer>
+            <i class="far fa-copyright"></i> Chapitre 3 – Version intégrale – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – LinkedIn @tsamda – Document libre pour usage technique et impression A4.
+        </footer>
+    </div>
+</div>
+</body>
+</html>

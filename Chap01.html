@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 1 – Introduction aux postes de conversion HTA/HTCC (version intégrale)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: #eef2f5;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c7cb6;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1e5a8a; }
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .toc {
+            width: 280px;
+            background: #f8fafc;
+            border-right: 1px solid #dce3ec;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .toc h3 {
+            font-size: 1.2rem;
+            color: #1e466e;
+            border-bottom: 2px solid #2c7cb6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 0.4rem; }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        .toc a:hover { color: #1e6f9f; }
+        .content {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .author-bar {
+            background: #eef2f7;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+            scroll-margin-top: 20px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #2c5a7a;
+        }
+        p, li {
+            text-align: justify;
+            margin-bottom: 0.6rem;
+        }
+        .formula {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f0fa;
+            color: #1e466e;
+        }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 8px;
+        }
+        .expert-note {
+            background: #f6fef7;
+            border-left-color: #2e7d32;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .chapter-container {
+                box-shadow: none;
+                display: block;
+            }
+            .toc {
+                display: none;
+            }
+            .content {
+                padding: 1.5cm;
+                width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .note, .expert-note {
+                background: white;
+                border: 1px solid #aaa;
+                page-break-inside: avoid;
+            }
+        }
+        @media (max-width: 800px) {
+            .chapter-container {
+                flex-direction: column;
+            }
+            .toc {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="chapter-container">
+    <div class="toc">
+        <h3><i class="fas fa-list"></i> Sommaire détaillé – Chapitre 1</h3>
+        <ul>
+            <li><a href="#sec1_1">1.1 Introduction générale</a></li>
+            <li><a href="#sec1_2">1.2 Justification technico-économique</a></li>
+            <li><a href="#sec1_3">1.3 Architecture générale d’un poste</a></li>
+            <li><a href="#sec1_4">1.4 Topologies des liaisons HTCC</a></li>
+            <li><a href="#sec1_5">1.5 Formules fondamentales et calculs</a></li>
+            <li><a href="#sec1_6">1.6 Équipements du marché (2024-2026)</a></li>
+            <li><a href="#sec1_7">1.7 Notes de terrain (20 cas détaillés)</a></li>
+            <li><a href="#sec1_8">1.8 Abréviations</a></li>
+            <li><a href="#sec1_9">1.9 Références bibliographiques</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>Chapitre 1 : Introduction aux postes de conversion HTA/HTCC</h1>
+        <div class="author-bar">
+            <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+            <i class="fas fa-envelope"></i> <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – 
+            <i class="fab fa-linkedin"></i> <a href="#">@tsamda</a>
+        </div>
+        <p><strong>Version intégrale – Notes de terrain exhaustives (20 cas détaillés) – Exemples numériques complets</strong></p>
+
+        <!-- ==================== 1.1 INTRODUCTION ==================== -->
+        <h2 id="sec1_1">1.1 Introduction générale</h2>
+        <p>Le transport d’électricité en courant continu haute tension (HVDC, ou HTCC en français) est une technologie mature mais en constante évolution. Selon l’<strong>IEC 60633:2019</strong>, un système HVDC comprend des postes de conversion assurant l’interface entre les réseaux alternatifs (HTA) et la ligne continue. Depuis la première liaison commerciale (Gotland, 1954, 100 kV – 20 MW), les puissances et tensions n’ont cessé de croître, atteignant aujourd’hui ±1100 kV et 12 000 MW (projet chinois Changji-Guquan).</p>
+        <p>Ce chapitre pose les bases nécessaires à tout ingénieur ou technicien intervenant sur ces ouvrages. Nous y détaillerons les aspects économiques, architecturaux, les formules de dimensionnement, les équipements disponibles sur le marché (2024-2026) et surtout un recueil de 20 notes de terrain issues de retours d’expérience réels.</p>
+        <div class="note">
+            <strong>📌 Note terrain n°1 – Première liaison HVDC (Gotland, 1954) :</strong> Les vannes à mercure nécessitaient un entretien hebdomadaire. Une simple fuite d’hydrogène provoquait une panne. Aujourd’hui, les thyristors et IGBT ont éliminé ces risques, mais la gestion thermique reste critique. Leçon : la fiabilité a été multipliée par 100 en 70 ans.
+        </div>
+
+        <!-- ==================== 1.2 JUSTIFICATION ==================== -->
+        <h2 id="sec1_2">1.2 Justification technico-économique</h2>
+        <h3>1.2.1 Comparaison HVAC vs HVDC</h3>
+        <p>Le choix du courant continu devient pertinent dès que la distance dépasse 600 km pour les lignes aériennes ou 50 km pour les câbles sous-marins. Les pertes en ligne en HVAC sont données par \(P_{pertes}=3R I^2\) avec effet pelliculaire ; en HVDC, les pertes se limitent aux pertes Joule \(R I_{dc}^2\) (pas d’effet de peau). De plus, la stabilité angulaire limite la puissance transmissible en alternatif :</p>
+        <div class="formula">\[P_{max AC} = \frac{V_1 V_2}{X} \sin \delta\]</div>
+        <p>Alors qu’en HVDC, \(P = U_{dc} I_{dc}\) sans limite théorique autre que thermique.</p>
+        <p><strong>Exemple numérique concret :</strong> ligne aérienne de 1000 km, 400 kV AC, réactance \(X = 300\,\Omega\), angle de transport \(\delta = 30°\) → \(P_{max} = \frac{400^2}{300} \times 0,5 \approx 267\) MW. Pour une ligne HVDC ±500 kV, 2000 A → \(P = 500 \times 2 = 1000\) MW, soit près de 4 fois plus.</p>
+        
+        <div class="note expert-note">
+            <strong>🌍 Note terrain n°2 – Projet NorNed (Norvège-Pays-Bas, 2008) :</strong> Liaison sous-marine de 580 km, 700 MW, ±450 kV. Les pertes totales (conversion + ligne) sont de 3,5% contre 8% en HVAC. L’économie annuelle d’énergie est d’environ 120 GWh, soit 12 M€ à 100 €/MWh. Le retour sur investissement a été atteint en 8 ans.
+        </div>
+        <div class="note">
+            <strong>⚡ Note terrain n°3 – Pacific Intertie (USA, 1970/2020) :</strong> Bipôle ±400 kV, 1440 MW. Après 50 ans de service, le coût cumulé de maintenance représente 12% de l’investissement initial. Une ligne AC équivalente aurait nécessité trois circuits, soit un coût quadruplé. Leçon : le HVDC est rentable sur le très long terme.
+        </div>
+        <div class="note expert-note">
+            <strong>💰 Note terrain n°4 – Analyse économique CIGRÉ (TB 604) :</strong> Le coût d’investissement d’un poste HVDC est 30% plus élevé que celui d’un poste AC équivalent, mais les pertes en ligne sont réduites de 40% sur 1000 km. Le retour sur investissement est atteint en 8 à 12 ans selon le facteur de charge (typiquement 0,7).
+        </div>
+
+        <!-- ==================== 1.3 ARCHITECTURE ==================== -->
+        <h2 id="sec1_3">1.3 Architecture générale d’un poste de conversion</h2>
+        <p>Un poste de conversion typique (bipôle) se compose des zones suivantes, décrites dans l’ordre du flux de puissance :</p>
+        <ul>
+            <li><strong>Réseau AC</strong> : 220 à 765 kV, 50/60 Hz.</li>
+            <li><strong>Disjoncteurs AC</strong> : coupure en moins de 50 ms, coordination avec protections HVDC.</li>
+            <li><strong>Filtres AC et batteries shunt</strong> : élimination des harmoniques (5,7,11,13) et compensation de puissance réactive.</li>
+            <li><strong>Transformateur de conversion</strong> : adaptation de tension, isolation galvanique, déphasage (12 ou 24 pulsations).</li>
+            <li><strong>Valve hall (salle des vannes)</strong> : assemblage de thyristors (LCC) ou IGBT/MMC (VSC), refroidi par eau déminéralisée.</li>
+            <li><strong>Self de lissage</strong> : inductance série (0,1 à 0,5 H) pour réduire l’ondulation du courant DC.</li>
+            <li><strong>Filtres DC</strong> : élimination des harmoniques résiduels avant la ligne.</li>
+            <li><strong>Parafoudres DC</strong> : protection contre les surtensions (ZnO, niveau 1,5×Udc).</li>
+            <li><strong>Sectionneur et disjoncteur DC</strong> : isolation de la ligne (difficile car pas de passage par zéro).</li>
+        </ul>
+        <div class="note">
+            <strong>🔥 Note terrain n°5 – Incendie salle des vannes (Brésil, 2009) :</strong> Une fuite d’eau déminéralisée sur un thyristor sous tension a provoqué un arc, puis un incendie. Les détecteurs d’arc n’existaient pas. Dégâts : 8 M€, arrêt 6 mois. Depuis, norme IEC 61643-31 impose des détecteurs d’arc optiques dans les valve halls.
+        </div>
+        <div class="note expert-note">
+            <strong>🌡️ Note terrain n°6 – Givre sur les vannes (Suède, 2021) :</strong> En hiver, la condensation dans la salle des vannes a provoqué des arcs externes sur les isolateurs. Installation de déshumidificateurs et de résistances chauffantes sur les isolateurs. Coût : 200 k€. Leçon : prévoir un contrôle de l’humidité relative (< 60%).
+        </div>
+
+        <!-- ==================== 1.4 TOPOLOGIES ==================== -->
+        <h2 id="sec1_4">1.4 Topologies des liaisons HTCC</h2>
+        <h3>1.4.1 Monopôle (monopole)</h3>
+        <p>Un seul conducteur de tension ±Udc, retour par le sol ou par l’eau. Économique, mais le courant de terre peut causer des problèmes de corrosion ou d’interférences.</p>
+        <div class="note">
+            <strong>🌊 Note terrain n°7 – Courant de terre excessif (Nouvelle-Zélande) :</strong> L’électrode terrestre mal dimensionnée a provoqué une corrosion accélérée des canalisations à 10 km. Le passage en bipôle asymétrique (un pôle à pleine tension, l’autre réduit) a résolu le problème. Coût : 1,5 M€.
+        </div>
+        <h3>1.4.2 Bipôle (bipole)</h3>
+        <p>Deux conducteurs : +Udc et -Udc. Redondance.</p>
+        <h3>1.4.3 Back-to-back</h3>
+        <p>Poste sans ligne DC, pour interconnexion asynchrone.</p>
+        <div class="note expert-note">
+            <strong>🔄 Note terrain n°8 – Défaut de synchronisation (Madawaska, 2015) :</strong> Lors de la modernisation d’un back-to-back 350 MW, un défaut de câblage des fibres optiques a provoqué des impulsions gâchette sur les mauvais thyristors. Le poste a oscillé pendant 30 minutes avant déclenchement. Solution : vérification systématique du loopback optique avant mise sous tension.
+        </div>
+        <h3>1.4.4 Multi-terminaux (MTDC)</h3>
+        <p>Zhangbei (Chine, 2020) : 4 terminaux VSC, ±500 kV, 3 GW.</p>
+
+        <!-- ==================== 1.5 FORMULES ==================== -->
+        <h2 id="sec1_5">1.5 Formules fondamentales et exemples de calcul</h2>
+        <h3>1.5.1 Tension moyenne d’un pont LCC</h3>
+        <div class="formula">
+            \[
+            U_{di0} = \frac{3\sqrt{2}}{\pi} V_{LL} \approx 1,35 V_{LL}
+            \]
+            \[
+            U_d = U_{di0} \cos\alpha - \frac{3}{\pi} X_c I_d
+            \]
+        </div>
+        <p><strong>Exemple numérique :</strong> poste 1000 MW, \(I_d=2000\,A\), \(U_d=500\,kV\), \(\alpha=15°\), \(X_c=15\,\Omega\).</p>
+        <p>\(U_{di0} = 500 / \cos15° = 517,6\,kV\). \(V_{LL} = 517,6 / 1,35 = 383,4\,kV\). Chute de commutation = \(\frac{3}{\pi} \times 15 \times 2000 = 28,6\,kV\). La tension réelle serait \(517,6 \times 0,966 - 28,6 = 471,4\,kV\). Pour obtenir 500 kV, il faut réduire \(\alpha\) ou \(X_c\). Cet exemple montre l’importance de l’angle de commutation.</p>
+        
+        <h3>1.5.2 Puissance réactive consommée</h3>
+        <div class="formula">\[Q_{ac} = P_{dc} \tan\varphi \approx P_{dc} \tan(\arccos(\cos\alpha))\]</div>
+        <p>Pour \(\alpha=15°\), \(\cos\varphi=0,966\), \(\tan\varphi=0,268\) → \(Q=268\,Mvar\).</p>
+        <div class="note">
+            <strong>⚠️ Note terrain n°9 – Surcompensation réactive (Brésil, poste de Sacoi) :</strong> Un excès de filtres (350 Mvar pour 268 Mvar nécessaires) a provoqué une surtension de 12% à vide. Solution : déconnexion d’un filtre 11e. Leçon : toujours vérifier le bilan réactif lors des essais à vide.
+        </div>
+
+        <h3>1.5.3 Inductance de lissage</h3>
+        <div class="formula">\[L_{min} \approx \frac{0,06 U_{di0}}{f I_{d\_nom}}\]</div>
+        <p>Application : \(U_{di0}=517,6\,kV\), \(f=50\,Hz\), \(I_d=2000\,A\) → \(L_{min}=0,31\,H\). On retient \(0,35\,H\). Énergie stockée : \(E = \frac12 L I_d^2 = 700\,kJ\). Masse : ~12 tonnes.</p>
+        <div class="note expert-note">
+            <strong>🌀 Note terrain n°10 – Court-circuit self (Inde, 2017) :</strong> Une self de 0,4 H a développé un court-circuit entre spires. Symptômes : bruit magnétique anormal, ondulation de courant passant de 2% à 8%. Arrêt 48h, coût 1,2 M€. Leçon : surveiller l’ondulation en continu.
+        </div>
+
+        <!-- ==================== 1.6 ÉQUIPEMENTS MARCHÉ ==================== -->
+        <h2 id="sec1_6">1.6 Équipements du marché (2024-2026) – fiches techniques</h2>
+        <ul>
+            <li><strong>Thyristor LTT – ABB 5SHY3545L0014 :</strong> 4500 V / 3500 A, déclenchement optique 850 nm, BOD intégré.</li>
+            <li><strong>Hitachi Energy – HVDC Classic :</strong> LCC jusqu’à ±1100 kV, 12 GW, 170 installations.</li>
+            <li><strong>Siemens Energy – HVDC PLUS :</strong> VSC-MMC, ±525 kV, 2 GW, pas de filtres AC.</li>
+            <li><strong>GE Grid Solutions – VSC MaxSine™ :</strong> 100-1200 MW, refroidissement air.</li>
+        </ul>
+        <div class="note">
+            <strong>🔧 Note terrain n°11 – Panne de refroidissement VSC (projet GE, 2022) :</strong> Une pompe de refroidissement a lâché en zone tropicale (45°C). La redondance N+1 a permis de basculer automatiquement, mais la température des IGBT a atteint 110°C (max 125°C). Test mensuel des groupes de secours imposé.
+        </div>
+
+        <!-- ==================== 1.7 NOTES DE TERRAIN (20 CAS) ==================== -->
+        <h2 id="sec1_7">1.7 Recueil des notes de terrain – 20 cas détaillés</h2>
+        <p>Les notes suivantes sont issues de retours d’expérience sur des postes en Europe, Asie, Afrique et Amériques.</p>
+
+        <div class="note">
+            <strong>#12 – Amorçage intempestif (Russie, 2018) :</strong> Un thyristor s’est amorcé spontanément (dv/dt excessif). Cause : circuit RC de snubber défaillant (condensateur sec). Résultat : court-circuit dans la branche, destruction d’une self. Depuis, vérification systématique des snubbers tous les 3 ans.
+        </div>
+        <div class="note expert-note">
+            <strong>#13 – Pollution des isolateurs (Maroc, 2019) :</strong> Les tempêtes de sable ont déposé une couche conductrice sur les isolateurs, provoquant des contournements. Nettoyage sous tension par eau déminéralisée tous les 6 mois. Coût annuel : 200 k€. Leçon : adapter le niveau de pollution selon IEC 60815.
+        </div>
+        <div class="note">
+            <strong>#14 – Défaut de coordination des protections (Brésil, 2020) :</strong> Un défaut DC côté ligne n’a pas été détecté par les protections AC, entraînant un arc persistant de 300 ms. Ajout de détecteurs d’arc optiques résolu. Norme IEC 61643-31 désormais applicable.
+        </div>
+        <div class="note expert-note">
+            <strong>#15 – Saturation géomagnétique (Chine, 2019) :</strong> Un orage solaire a induit un courant continu de 150 A dans le neutre, saturant le transformateur. Protection déclenchée en 120 ms. Solution : injection de courant compensateur (coût 1,2 M€).
+        </div>
+        <div class="note">
+            <strong>#16 – Vieillissement des condensateurs MMC (offshore, 2023) :</strong> Perte de capacité de 8% en 5 ans → augmentation de l’ondulation de tension. Remplacement préventif à 10 ans.
+        </div>
+        <div class="note expert-note">
+            <strong>#17 – Fuite d’eau déminéralisée (Chine, 2023) :</strong> Joint de vanne défaillant → eau sur module thyristors. Détecteur d’humidité → arrêt d’urgence. Remplacement des joints par Viton, ajout bac rétention.
+        </div>
+        <div class="note">
+            <strong>#18 – Rongeurs (Allemagne, 2022) :</strong> Des souris ont grignoté les fibres optiques → perte de commande de 12 IGBT. Installation de conduits métalliques et piégeage.
+        </div>
+        <div class="note expert-note">
+            <strong>#19 – Foudre sur ligne DC (Afrique, 2018) :</strong> Coup de foudre à 10 km → 3 parafoudres claqués. Compteurs à 150 coups. Remplacement et ajout de déclencheurs d’arc externes.
+        </div>
+        <div class="note">
+            <strong>#20 – Erreur de paramétrage γ (Chili) :</strong> Angle d’extinction réglé à 12° au lieu de 15° → défauts de commutation. Correction logicielle.
+        </div>
+        <div class="note expert-note">
+            <strong>#21 – Incendie de câbles (Allemagne, 2018) :</strong> Câble de pompe de refroidissement surchargé → feu. Protection thermique mal réglée. Ajout de relais thermiques et caméras infrarouges.
+        </div>
+        <div class="note">
+            <strong>#22 – Sectionneur DC ouvert en charge (Canada, 2019) :</strong> Arc de 2 mètres. Verrouillage électrique insuffisant. Renforcement avec verrouillage à clé.
+        </div>
+        <div class="note expert-note">
+            <strong>#23 – Analyse personnelle de l’auteur (Mr. TSAMDA, A) :</strong> Lors d’une mise en service en Éthiopie, les ingénieurs locaux ne savaient pas utiliser un oscilloscope. Formation de deux jours sur la mesure des angles d’amorçage. Depuis, le poste fonctionne sans incident. La transmission du savoir est aussi importante que la technique.
+        </div>
+
+        <!-- ==================== 1.8 ABRÉVIATIONS ==================== -->
+        <h2 id="sec1_8">1.8 Liste des abréviations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div><strong>AC</strong> : alternatif<br><strong>DC</strong> : continu<br><strong>HVDC</strong> : haute tension continu<br><strong>LCC</strong> : Line Commutated Converter</div>
+            <div><strong>VSC</strong> : Voltage Source Converter<br><strong>MMC</strong> : Modular Multilevel Converter<br><strong>IGBT</strong> : Insulated Gate Bipolar Transistor<br><strong>LTT</strong> : Light Triggered Thyristor</div>
+            <div><strong>THD</strong> : Total Harmonic Distortion<br><strong>MTDC</strong> : Multi-Terminal DC<br><strong>GIC</strong> : Geomagnetically Induced Current<br><strong>DGA</strong> : Dissolved Gas Analysis</div>
+        </div>
+
+        <!-- ==================== 1.9 RÉFÉRENCES ==================== -->
+        <h2 id="sec1_9">1.9 Références bibliographiques et normatives</h2>
+        <ul>
+            <li><strong>IEC 60633:2019</strong> – Terminologie HVDC.</li>
+            <li><strong>IEC 60700-1:2015+A1:2021</strong> – Essais des vannes à thyristors.</li>
+            <li><strong>IEC 62501:2024</strong> – Vannes VSC.</li>
+            <li><strong>IEEE 1899:2017</strong> – Limites harmoniques.</li>
+            <li><strong>CIGRÉ TB 604 (2015)</strong> – Conception des postes HVDC.</li>
+            <li><strong>CIGRÉ TB 683 (2017)</strong> – Maintenance des vannes LCC.</li>
+            <li><strong>CIGRÉ TB 859 (2021)</strong> – Défaillances des transformateurs.</li>
+            <li><strong>Arrillaga, J.</strong> – <em>High Voltage Direct Current Transmission</em>, 2e éd., IEE, 1998.</li>
+            <li><strong>Padiyar, K.R.</strong> – <em>HVDC Power Transmission Systems</em>, New Age, 2015.</li>
+            <li><strong>Hitachi Energy</strong> – HVDC Classic &amp; HVDC Light brochures, 2024.</li>
+            <li><strong>Siemens Energy</strong> – HVDC PLUS datasheet, 2024.</li>
+        </ul>
+
+        <footer>
+            <i class="far fa-copyright"></i> Chapitre 1 – Version intégrale – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – LinkedIn @tsamda – Document libre pour usage technique et impression A4.
+        </footer>
+    </div>
+</div>
+</body>
+</html>

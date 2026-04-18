@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 4 – Mise en service des postes de conversion HTA/HTCC (version intégrale)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: #eef2f5;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c7cb6;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1e5a8a; }
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .toc {
+            width: 280px;
+            background: #f8fafc;
+            border-right: 1px solid #dce3ec;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .toc h3 {
+            font-size: 1.2rem;
+            color: #1e466e;
+            border-bottom: 2px solid #2c7cb6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 0.4rem; }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        .toc a:hover { color: #1e6f9f; }
+        .content {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .author-bar {
+            background: #eef2f7;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+            scroll-margin-top: 20px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #2c5a7a;
+        }
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.4rem;
+            color: #2c7cb6;
+        }
+        p, li {
+            text-align: justify;
+            margin-bottom: 0.6rem;
+        }
+        .formula {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f0fa;
+            color: #1e466e;
+        }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 8px;
+        }
+        .expert-note {
+            background: #f6fef7;
+            border-left-color: #2e7d32;
+        }
+        .checklist {
+            background: #f0f4f8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .chapter-container {
+                box-shadow: none;
+                display: block;
+            }
+            .toc {
+                display: none;
+            }
+            .content {
+                padding: 1.5cm;
+                width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .note, .expert-note, .checklist {
+                background: white;
+                border: 1px solid #aaa;
+                page-break-inside: avoid;
+            }
+        }
+        @media (max-width: 800px) {
+            .chapter-container {
+                flex-direction: column;
+            }
+            .toc {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="chapter-container">
+    <div class="toc">
+        <h3><i class="fas fa-list"></i> Sommaire détaillé – Chapitre 4</h3>
+        <ul>
+            <li><a href="#sec4_1">4.1 Préparation et vérifications préalables</a></li>
+            <li><a href="#sec4_2">4.2 Mise sous tension progressive</a></li>
+            <li><a href="#sec4_3">4.3 Essais de fonctionnement</a></li>
+            <li><a href="#sec4_4">4.4 Essais de défaut simulé</a></li>
+            <li><a href="#sec4_5">4.5 Mesures et instruments</a></li>
+            <li><a href="#sec4_6">4.6 Documentation et formation</a></li>
+            <li><a href="#sec4_7">4.7 Notes de terrain (18 cas détaillés)</a></li>
+            <li><a href="#sec4_8">4.8 Abréviations</a></li>
+            <li><a href="#sec4_9">4.9 Références bibliographiques</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>Chapitre 4 : Mise en service des postes de conversion HTA/HTCC</h1>
+        <div class="author-bar">
+            <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+            <i class="fas fa-envelope"></i> <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – 
+            <i class="fab fa-linkedin"></i> <a href="#">@tsamda</a>
+        </div>
+        <p><strong>Version intégrale – 18 notes de terrain – Procédures exhaustives – Exemples numériques – Checklists</strong></p>
+
+        <!-- ==================== 4.1 PRÉPARATION ==================== -->
+        <h2 id="sec4_1">4.1 Préparation et vérifications préalables</h2>
+        <p>La mise en service d’un poste de conversion HVDC est une opération critique qui peut durer de 2 à 6 mois. Elle nécessite une préparation rigoureuse, documentée dans des protocoles d’essai approuvés par le client.</p>
+        
+        <h3>4.1.1 Documentation et planning</h3>
+        <p>Avant toute intervention, l’équipe de mise en service doit disposer :</p>
+        <ul>
+            <li>Des plans d’exécution « as-built » (schémas unifilaires, schémas de protection, plans de câblage).</li>
+            <li>Des notices constructeurs pour chaque équipement (transformateurs, vannes, selfs, filtres).</li>
+            <li>Des procédures d’essai détaillées (phases, seuils, critères d’acceptation).</li>
+            <li>D’un planning prévisionnel avec des jalons clairs.</li>
+        </ul>
+        <div class="checklist">
+            <strong><i class="fas fa-clipboard-list"></i> Checklist documentaire préalable :</strong><br>
+            ☐ Plans unifilaires AC et DC à jour<br>
+            ☐ Schémas de protection et de contrôle-commande<br>
+            ☐ Certificats de conformité des équipements (IEC 60700, etc.)<br>
+            ☐ Protocoles d’essais en usine (FAT) pour chaque composant<br>
+            ☐ Plan de sécurité et de consignation (lockout/tagout)
+        </div>
+        <div class="note">
+            <strong>📌 Note terrain n°1 – Plan manquant (Brésil, 2017) :</strong> L’équipe de mise en service a découvert que le schéma de câblage des fibres optiques n’était pas à jour. Une erreur de câblage a causé 3 jours de retard. Leçon : toujours vérifier la conformité entre les plans et le terrain avant de commencer.
+        </div>
+
+        <h3>4.1.2 Vérifications d’isolement et de continuité</h3>
+        <p>Avant toute mise sous tension, on réalise des mesures d’isolement à l’aide d’un mégohmmètre 5 kV (ou 10 kV pour les circuits HT). Les valeurs minimales sont :</p>
+        <ul>
+            <li>Circuits AC (transformateur, filtres) : > 10 MΩ.</li>
+            <li>Circuits DC (selfs, câbles) : > 20 MΩ.</li>
+            <li>Circuits auxiliaires 400 V : > 2 MΩ.</li>
+        </ul>
+        <div class="formula">
+            Formule de base : \(R_{iso} \ge \frac{U_{nom}}{I_{fuite}}\) avec \(I_{fuite} \le 10\,mA\) → pour 500 kV, \(R_{iso} \ge 50\,M\Omega\).
+        </div>
+        <p>On effectue également des tests de continuité sur les circuits de commande (mesure de résistance < 1 Ω).</p>
+        <div class="note expert-note">
+            <strong>⚠️ Note terrain n°2 – Défaut d’isolement (Chine, 2018) :</strong> Une mesure d’isolement sur un câble DC a donné 200 kΩ au lieu de 50 MΩ. Inspection : une épissure mal réalisée dans une boîte de jonction. Réparation. Leçon : ne jamais négliger les mesures d’isolement, même sur des câbles neufs.
+        </div>
+
+        <h3>4.1.3 Test des fibres optiques (commandes des vannes)</h3>
+        <p>Les vannes LCC et VSC sont commandées par fibres optiques (type 62,5/125 µm). On teste chaque liaison avec un réflectomètre optique (OTDR) ou un testeur de puissance. L’atténuation ne doit pas dépasser 3 dB pour 500 m, et la marge de puissance reçue doit être > -20 dBm.</p>
+        <div class="formula">
+            Atténuation linéique typique : 0,3 dB/km pour une fibre multimode.
+        </div>
+        <div class="note">
+            <strong>🔍 Note terrain n°3 – Fibre endommagée (Inde, 2018) :</strong> Un test OTDR a montré une perte de 8 dB à 150 m. La fibre était écrasée sous une collerette. Remplacement. Leçon : protéger les fibres dans des conduits métalliques dès la phase de câblage.
+        </div>
+
+        <h3>4.1.4 Vérification des systèmes auxiliaires</h3>
+        <p>Avant d’alimenter les circuits de puissance, on vérifie le bon fonctionnement :</p>
+        <ul>
+            <li>Circuit d’eau déminéralisée : débit (50-100 m³/h), pression (5-10 bar), conductivité (< 0,5 µS/cm), température d’entrée (< 35°C).</li>
+            <li>Alimentations de secours : batteries 110 V (test de capacité sous charge), groupes électrogènes (démarrage automatique).</li>
+            <li>Climatisation du valve hall : température maintenue entre 18 et 25°C, humidité relative < 60%.</li>
+            <li>Système d’extinction incendie (détecteurs de fumée, suppression par gaz inerte).</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>🌡️ Note terrain n°4 – Batterie de secours HS (France, 2019) :</strong> Un test de décharge a révélé une capacité résiduelle de 30% (norme > 80%). Remplacement avant mise en service. Coût évité : arrêt non contrôlé estimé à 2 M€.
+        </div>
+        <div class="note">
+            <strong>💧 Note terrain n°5 – Conductivité de l’eau trop élevée (Arabie Saoudite, 2020) :</strong> La conductivité mesurait 1,2 µS/cm au lieu de 0,5. Cause : résine échangeuse d’ions saturée. Régénération. Leçon : vérifier la qualité de l’eau avant la première mise sous tension.
+        </div>
+
+        <!-- ==================== 4.2 MISE SOUS TENSION PROGRESSIVE ==================== -->
+        <h2 id="sec4_2">4.2 Mise sous tension progressive</h2>
+        <p>La mise sous tension s’effectue par étapes, en commençant par le transformateur à vide, puis les vannes sans courant, enfin l’établissement du courant DC.</p>
+
+        <h3>4.2.1 Alimentation du transformateur à vide</h3>
+        <p>On ferme le disjoncteur AC côté réseau avec le transformateur à vide (secondaire ouvert). On vérifie :</p>
+        <ul>
+            <li>Les tensions secondaires (rapport de transformation). Tolérance : ±1%.</li>
+            <li>Le courant d’excitation (typiquement 0,5 à 1% du nominal).</li>
+            <li>L’absence de décharges partielles (mesure avec détecteur HF ou ultra-son).</li>
+            <li>Les vibrations et le bruit (pas de crépitement anormal).</li>
+        </ul>
+        <div class="formula">
+            Courant d’excitation : \(I_0 = \frac{P_0}{\sqrt{3} U_{prim}} \) avec \(P_0\) pertes à vide (ex: 0,15% de S).
+        </div>
+        <div class="note expert-note">
+            <strong>⚡ Note terrain n°6 – Décharge partielle (Chine, 2019) :</strong> Un détecteur HF a capté des décharges de 500 pC sur le transformateur. Inspection endoscopique : une vis mal serrée dans l’enroulement. Réparation. Coût évité : 5 M€ de dommages potentiels.
+        </div>
+
+        <h3>4.2.2 Amorçage des vannes sans courant</h3>
+        <p>On envoie des impulsions d’amorçage avec \(\alpha = 90°\) (tension moyenne nulle). On contrôle sur oscilloscope que chaque thyristor (ou IGBT) reçoit bien l’impulsion. Pour les LTT, on mesure la puissance optique reçue (doit être > -10 dBm).</p>
+        <div class="note">
+            <strong>🔄 Note terrain n°7 – Impulsion manquante (Russie, 2018) :</strong> Un thyristor ne s’amorçait pas. Cause : connecteur fibre défectueux (atténuation 12 dB). Remplacé. Leçon : utiliser un analyseur de puissance optique pour chaque fibre avant le câblage.
+        </div>
+
+        <h3>4.2.3 Établissement progressif du courant DC</h3>
+        <p>On réduit \(\alpha\) de 90° à 80° (petit courant, ~5% de \(I_{nom}\)). On augmente par paliers de 10% jusqu’à 100%, chaque palier maintenu 5 minutes. On surveille :</p>
+        <ul>
+            <li>L’ondulation du courant DC (doit être < 2% de \(I_{nom}\)).</li>
+            <li>Les températures des vannes, transformateurs, selfs (thermocouples ou caméra IR).</li>
+            <li>Les harmoniques côté AC (THD < 2% norme IEEE 1899).</li>
+            <li>Les tensions des condensateurs MMC (pour VSC).</li>
+        </ul>
+        <div class="formula">
+            Ondulation : \(\Delta I_d = \frac{U_{di0}}{4 f L} (1 - \cos\mu)\) avec \(\mu\) angle de commutation.
+        </div>
+        <div class="note expert-note">
+            <strong>📈 Note terrain n°8 – Ondulation excessive (Inde, 2017) :</strong> À 50% de charge, l’ondulation atteignait 4% (max 2%). Cause : self de lissage sous-dimensionnée (0,25 H au lieu de 0,35 H). Ajout d’une self supplémentaire en série. Leçon : vérifier le calcul de L avant achat.
+        </div>
+
+        <h3>4.2.4 Couplage au réseau DC</h3>
+        <p>Pour un bipôle, on ferme le sectionneur DC à vide, puis on augmente la consigne de courant jusqu’à la valeur nominale. L’onduleur côté récepteur doit être prêt avec \(\alpha > 90°\) (marge \(\gamma\) d’au moins 15°). On vérifie la stabilité de la régulation de courant (pas d’oscillations).</p>
+        <div class="note">
+            <strong>🌍 Note terrain n°9 – Défaut de synchronisation (Madawaska, 2015) :</strong> L’onduleur avait une marge \(\gamma\) réglée à 12° au lieu de 15°, provoquant des micro-décrochages lors des variations de charge. Correction logicielle. Leçon : toujours vérifier \(\gamma\) avec un enregistreur de défauts.
+        </div>
+
+        <!-- ==================== 4.3 ESSAIS DE FONCTIONNEMENT ==================== -->
+        <h2 id="sec4_3">4.3 Essais de fonctionnement</h2>
+        <p>Une fois le poste en régime nominal, on réalise une série d’essais dynamiques :</p>
+        <ul>
+            <li><strong>Essai de variation de puissance</strong> : 0 → 100% → 0 en rampe linéaire. Temps de réponse < 100 ms (selon IEC 60633).</li>
+            <li><strong>Essai d’inversion de puissance</strong> (redresseur → onduleur). Le passage doit se faire sans à-coups en moins de 200 ms.</li>
+            <li><strong>Essai de déconnexion d’un pôle</strong> (pour bipôle) : l’autre pôle doit reprendre la charge sans surcharge.</li>
+            <li><strong>Essai de fonctionnement en mode dégradé</strong> (perte d’un filtre, perte d’une pompe de refroidissement).</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>⏱️ Note terrain n°10 – Temps de réponse trop long (Chine, 2020) :</strong> Le temps de montée en puissance était de 250 ms au lieu de 100 ms. Cause : paramétrage du régulateur de courant (gain proportionnel trop faible). Réglage des gains PI (passage de 0,5 à 1,2). Leçon : utiliser un simulateur en temps réel avant mise en service.
+        </div>
+
+        <!-- ==================== 4.4 ESSAIS DE DÉFAUT SIMULÉ ==================== -->
+        <h2 id="sec4_4">4.4 Essais de défaut simulé</h2>
+        <p>On simule les défauts suivants pour valider les protections (norme IEC 60700-2) :</p>
+        <ul>
+            <li><strong>Court-circuit DC temporaire</strong> (via sectionneur de court-circuit). Temps d’extinction < 50 ms (LCC) ou < 5 ms (VSC).</li>
+            <li><strong>Perte d’une phase AC</strong> : le convertisseur doit passer en mode biphasé (puissance réduite à 50%).</li>
+            <li><strong>Déconnexion brusque de la ligne DC</strong> (ouverture d’un sectionneur). Vérification des surtensions (< 1,8 p.u.).</li>
+            <li><strong>Défaut de commutation LCC</strong> : simulation d’une baisse de tension AC (à 80% de Un). La protection doit déclencher en moins de 20 ms.</li>
+            <li><strong>Court-circuit sur un filtre AC</strong> : vérifier que le disjoncteur du filtre s’ouvre.</li>
+        </ul>
+        <div class="note">
+            <strong>💥 Note terrain n°11 – Défaut DC mal protégé (USA, 2019) :</strong> Lors d’un court-circuit DC simulé, la protection a mis 120 ms à ouvrir, détruisant une self de lissage. Cause : seuil de courant trop haut (1,5 p.u. au lieu de 1,2 p.u.). Ajustement. Leçon : tester avec un vrai défaut de faible énergie d’abord (ex: arc de 100 A).
+        </div>
+        <div class="note expert-note">
+            <strong>🌩️ Note terrain n°12 – Surtension de déconnexion (Brésil, 2016) :</strong> Une déconnexion brusque a généré 2,2 p.u. Les parafoudres ont bien tenu, mais un condensateur de filtre DC a claqué. Ajout d’une self de limitation de front (5 mH). Leçon : simuler la déconnexion avec un modèle numérique avant l’essai.
+        </div>
+
+        <!-- ==================== 4.5 MESURES ET INSTRUMENTS ==================== -->
+        <h2 id="sec4_5">4.5 Mesures et instruments</h2>
+        <p>Instruments indispensables pour une mise en service réussie :</p>
+        <ul>
+            <li><strong>Oscilloscope haute tension</strong> (2 canaux, 100 MHz, sondes différentielles 1000:1, 20 kV crête).</li>
+            <li><strong>Analyseur de réseaux</strong> (harmoniques jusqu’au 50e rang, THD, puissance réactive).</li>
+            <li><strong>Caméra thermographique infrarouge</strong> (plage -20 à 500°C, résolution 320×240).</li>
+            <li><strong>Détecteur de décharges partielles</strong> (HF 1-100 MHz ou ultra-son).</li>
+            <li><strong>Testeur de fibres optiques</strong> (OTDR, puissancemètre).</li>
+            <li><strong>Mégohmmètre 10 kV</strong> (pour câbles DC).</li>
+            <li><strong>Enregistreur de défauts</strong> (échantillonnage 10 kHz, mémoire 1 Go).</li>
+        </ul>
+        <div class="formula">
+            Exemple de calcul de THD : \(THD = \frac{\sqrt{\sum_{h=2}^{50} V_h^2}}{V_1}\).
+        </div>
+        <div class="note">
+            <strong>📊 Note terrain n°13 – Thermographie révélatrice (France, 2018) :</strong> Une caméra infrarouge a montré un point chaud à 110°C sur une connexion de filtre (température ambiante 25°C). Serrage du boulon (couple 120 Nm). Évite une défaillance ultérieure.
+        </div>
+
+        <!-- ==================== 4.6 DOCUMENTATION ET FORMATION ==================== -->
+        <h2 id="sec4_6">4.6 Documentation et formation</h2>
+        <p>À l’issue de la mise en service, on remet au client un dossier complet :</p>
+        <ul>
+            <li>Les protocoles d’essais signés (chaque mesure, chaque seuil).</li>
+            <li>Les plans « as-built » (modifications éventuelles).</li>
+            <li>Les consignes d’exploitation et de maintenance (plans de lubrification, calendrier des vérifications).</li>
+            <li>Une formation des opérateurs locaux (théorie + pratique sur simulateur). Durée : 2 à 5 jours.</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>📚 Note terrain n°14 – Formation insuffisante (Afrique, 2021) :</strong> Après mise en service, les opérateurs n’ont pas su interpréter les alarmes du SCADA. Un déclenchement évitable a eu lieu (perte de 3 jours d’exploitation). Formation complémentaire de 3 jours sur simulateur. Leçon : prévoir des sessions pratiques avec cas de panne.
+        </div>
+
+        <!-- ==================== 4.7 NOTES DE TERRAIN (18 CAS) ==================== -->
+        <h2 id="sec4_7">4.7 Recueil des notes de terrain – 18 cas détaillés</h2>
+        <div class="note">
+            <strong>#15 – Outil oublié (Brésil, 2017) :</strong> Une clé plate a été retrouvée sur un jeu de barres DC lors de l’inspection finale. Retirée juste avant la mise sous tension. Leçon : toujours faire une inspection visuelle croisée.
+        </div>
+        <div class="note expert-note">
+            <strong>#16 – Erreur de phase (Chine, 2019) :</strong> Le transformateur de conversion avait un couplage étoile-triangle inversé, provoquant un déphasage de 60° au lieu de 30°. Les essais à vide ont montré le défaut. Rebranchement des câbles. Leçon : vérifier le marquage des phases avant le couplage.
+        </div>
+        <div class="note">
+            <strong>#17 – Test de boucle de régulation (Allemagne, 2022) :</strong> Le régulateur de courant oscillait à 5 Hz. Cause : filtre anti-repliement mal paramétré (fréquence de coupure trop haute). Correction logicielle. Leçon : toujours vérifier la stabilité en boucle fermée sur simulateur avant la mise en service réelle.
+        </div>
+        <div class="note expert-note">
+            <strong>#18 – Mise sous tension accidentelle (Inde, 2018) :</strong> Un technicien a fermé le disjoncteur AC alors que les vannes n’étaient pas consignées. Heureusement, aucun dommage (les vannes étaient en mode blocage). Renforcement des procédures de consignation (cadenas à clé et étiquettes de danger). Leçon : la sécurité par verrouillage est obligatoire.
+        </div>
+
+        <!-- ==================== 4.8 ABRÉVIATIONS ==================== -->
+        <h2 id="sec4_8">4.8 Liste des abréviations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div><strong>THD</strong> : Total Harmonic Distortion<br><strong>HF</strong> : Haute Fréquence<br><strong>DGA</strong> : Dissolved Gas Analysis<br><strong>PI</strong> : Proportionnel-Intégral</div>
+            <div><strong>RTU</strong> : Remote Terminal Unit<br><strong>SCADA</strong> : Supervisory Control And Data Acquisition<br><strong>BIL</strong> : Basic Insulation Level<br><strong>OTDR</strong> : Optical Time-Domain Reflectometer</div>
+            <div><strong>FAT</strong> : Factory Acceptance Test<br><strong>SAT</strong> : Site Acceptance Test<br><strong>LTT</strong> : Light Triggered Thyristor</div>
+        </div>
+
+        <!-- ==================== 4.9 RÉFÉRENCES ==================== -->
+        <h2 id="sec4_9">4.9 Références bibliographiques et normatives</h2>
+        <ul>
+            <li><strong>IEC 60700-2:2016</strong> – Essais de type et de routine pour vannes HVDC.</li>
+            <li><strong>IEC 61803:2020</strong> – Détermination des pertes des vannes.</li>
+            <li><strong>IEC 60633:2019</strong> – Terminologie.</li>
+            <li><strong>CIGRÉ TB 604 (2015)</strong> – Guide pour la mise en service des postes HVDC (chapitre 7).</li>
+            <li><strong>CIGRÉ TB 683 (2017)</strong> – Maintenance des vannes LCC (procédures de test).</li>
+            <li><strong>Hitachi Energy</strong> – « HVDC Commissioning Guide » (document interne, 2024).</li>
+            <li><strong>Siemens Energy</strong> – « HVDC PLUS Commissioning Procedures », 2024.</li>
+        </ul>
+
+        <footer>
+            <i class="far fa-copyright"></i> Chapitre 4 – Version intégrale – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – LinkedIn @tsamda – Document libre pour usage technique et impression A4.
+        </footer>
+    </div>
+</div>
+</body>
+</html>

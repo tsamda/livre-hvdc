@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 5 – Exploitation et maintenance des postes de conversion HTA/HTCC (version intégrale)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: #eef2f5;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c7cb6;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1e5a8a; }
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .toc {
+            width: 280px;
+            background: #f8fafc;
+            border-right: 1px solid #dce3ec;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .toc h3 {
+            font-size: 1.2rem;
+            color: #1e466e;
+            border-bottom: 2px solid #2c7cb6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 0.4rem; }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        .toc a:hover { color: #1e6f9f; }
+        .content {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .author-bar {
+            background: #eef2f7;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+            scroll-margin-top: 20px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #2c5a7a;
+        }
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.4rem;
+            color: #2c7cb6;
+        }
+        p, li {
+            text-align: justify;
+            margin-bottom: 0.6rem;
+        }
+        .formula {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f0fa;
+            color: #1e466e;
+        }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 8px;
+        }
+        .expert-note {
+            background: #f6fef7;
+            border-left-color: #2e7d32;
+        }
+        .checklist {
+            background: #f0f4f8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .chapter-container {
+                box-shadow: none;
+                display: block;
+            }
+            .toc {
+                display: none;
+            }
+            .content {
+                padding: 1.5cm;
+                width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .note, .expert-note, .checklist {
+                background: white;
+                border: 1px solid #aaa;
+                page-break-inside: avoid;
+            }
+        }
+        @media (max-width: 800px) {
+            .chapter-container {
+                flex-direction: column;
+            }
+            .toc {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="chapter-container">
+    <div class="toc">
+        <h3><i class="fas fa-list"></i> Sommaire détaillé – Chapitre 5</h3>
+        <ul>
+            <li><a href="#sec5_1">5.1 Principes d’exploitation courante</a></li>
+            <li><a href="#sec5_2">5.2 Maintenance préventive systématique</a></li>
+            <li><a href="#sec5_3">5.3 Maintenance conditionnelle (surveillance prédictive)</a></li>
+            <li><a href="#sec5_4">5.4 Maintenance corrective et réparation</a></li>
+            <li><a href="#sec5_5">5.5 Gestion des pièces de rechange et stocks</a></li>
+            <li><a href="#sec5_6">5.6 Formation et organisation de la maintenance</a></li>
+            <li><a href="#sec5_7">5.7 Notes de terrain (25 cas détaillés)</a></li>
+            <li><a href="#sec5_8">5.8 Abréviations</a></li>
+            <li><a href="#sec5_9">5.9 Références bibliographiques (normes, CIGRÉ, constructeurs)</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>Chapitre 5 : Exploitation et maintenance des postes de conversion HTA/HTCC</h1>
+        <div class="author-bar">
+            <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+            <i class="fas fa-envelope"></i> <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – 
+            <i class="fab fa-linkedin"></i> <a href="#">@tsamda</a>
+        </div>
+        <p><strong>Version intégrale – 25 notes de terrain – Procédures d’exploitation – Calendriers de maintenance – Exemples numériques – Références fiables</strong></p>
+
+        <!-- ==================== 5.1 EXPLOITATION COURANTE ==================== -->
+        <h2 id="sec5_1">5.1 Principes d’exploitation courante</h2>
+        <p>L’exploitation d’un poste HVDC nécessite une surveillance continue et des réglages périodiques. Selon l’<strong>IEC 60633:2019</strong>, les paramètres clés à suivre en temps réel sont : puissance active et réactive, courant DC, tension DC, angles d’amorçage (\(\alpha\)) et d’extinction (\(\gamma\)), taux de distorsion harmonique (THD), températures des composants, état des filtres.</p>
+        <div class="formula">
+            Puissance transmise (monopôle) : \(P = U_d I_d\)<br>
+            Puissance réactive consommée par un LCC : \(Q = P \tan \varphi\) avec \(\cos \varphi \approx \cos \alpha\)
+        </div>
+        <p>En régime normal, le réglage de la puissance se fait via la consigne de courant (LCC) ou l’angle de modulation (VSC). La puissance réactive est contrôlée par connexion/déconnexion des filtres (LCC) ou par réglage direct (VSC).</p>
+        <div class="note">
+            <strong>📌 Note terrain n°1 – Mauvais réglage de \(\alpha\) (Chine, 2020) :</strong> Un opérateur a augmenté \(\alpha\) à 20° pour réduire la puissance, mais cela a augmenté la consommation de réactif (Q = P·tan φ). Les filtres ont surchauffé. Correction : utiliser la consigne de courant. Leçon : former les opérateurs à la physique du convertisseur.
+        </div>
+        <div class="note expert-note">
+            <strong>⚡ Note terrain n°2 – Surtension par déconnexion de filtre (Brésil, 2018) :</strong> Un filtre a été déconnecté à pleine charge, provoquant une surtension de 1,2 p.u. La procédure impose de réduire la puissance avant déconnexion. Ajout d’une alarme. Leçon : toujours suivre les procédures d’exploitation.
+        </div>
+        <div class="note">
+            <strong>📊 Note terrain n°3 – Harmonique résiduel (Allemagne, 2021) :</strong> Un THD de 2,8% a été détecté côté AC. Cause : désaccord d’un filtre 13e. Réglage en ligne. Leçon : surveiller THD en continu.
+        </div>
+
+        <!-- ==================== 5.2 MAINTENANCE PRÉVENTIVE SYSTÉMATIQUE ==================== -->
+        <h2 id="sec5_2">5.2 Maintenance préventive systématique</h2>
+        <p>La maintenance préventive est planifiée selon un calendrier (quotidien, mensuel, annuel, quinquennal). Le tableau ci-dessous donne les actions types pour un poste LCC de 1000 MW, conformément aux recommandations du <strong>CIGRÉ TB 683 (2017)</strong>.</p>
+        <table>
+            <thead><tr><th>Fréquence</th><th>Action</th><th>Durée estimée</th><th>Référence</th></tr></thead>
+            <tbody>
+                <tr><td>Quotidienne</td><td>Relevé des températures (vannes, transformateurs), débits d’eau, conductivité, alarmes SCADA</td><td>1 h</td><td>IEC 61803</td></tr>
+                <tr><td>Mensuelle</td><td>Mesure des courants de fuite des parafoudres, test des pompes de secours, inspection visuelle des isolateurs</td><td>1 jour</td><td>IEC 60099-4</td></tr>
+                <tr><td>Semestrielle</td><td>Analyse DGA des transformateurs, nettoyage des filtres AC, contrôle des connexions (couple de serrage)</td><td>2 jours</td><td>IEC 60599</td></tr>
+                <tr><td>Annuelle</td><td>Mise hors tension : essai diélectrique des vannes (tension de blocage), calibration des protections, nettoyage des salles</td><td>5 jours</td><td>IEC 60700-2</td></tr>
+                <tr><td>Quinquennale (5 ans)</td><td>Révision des vannes (remplacement des thyristors suspects), remplacement des condensateurs de filtre, révision des pompes</td><td>2 semaines</td><td>CIGRÉ TB 683</td></tr>
+            </tbody>
+        </table>
+        <div class="note">
+            <strong>📅 Note terrain n°4 – Non-respect du calendrier (Inde, 2021) :</strong> Le remplacement des batteries de secours n’a pas été fait à 8 ans (préconisation). À 10 ans, une batterie a lâché lors d’une panne réseau, provoquant un arrêt non contrôlé. Coût : 500 k€. Leçon : respecter strictement les échéances.
+        </div>
+
+        <h3>5.2.1 Maintenance quotidienne : check-list détaillée</h3>
+        <div class="checklist">
+            ☐ Température de l’huile du transformateur de conversion (max 105°C)<br>
+            ☐ Température des vannes (mesure par thermocouple ou caméra IR)<br>
+            ☐ Débit d’eau de refroidissement (plage 50-100 m³/h)<br>
+            ☐ Conductivité de l’eau (< 0,5 µS/cm)<br>
+            ☐ Tension et courant DC (comparaison avec consignes)<br>
+            ☐ Harmoniques AC (THD < 2%)<br>
+            ☐ Niveau d’huile des transformateurs<br>
+            ☐ Pression SF6 des disjoncteurs (si GIS)<br>
+            ☐ Alarme active sur le SCADA
+        </div>
+        <div class="note expert-note">
+            <strong>🌡️ Note terrain n°5 – Température anormale (Arabie Saoudite, 2021) :</strong> Relevé quotidien : température d’une self de lissage à 140°C (max 120°C). Cause : ventilateur bloqué. Nettoyage et remplacement du moteur. Évite la destruction. Leçon : les relevés quotidiens sauvent des équipements.
+        </div>
+
+        <h3>5.2.2 Maintenance annuelle : essai diélectrique des vannes</h3>
+        <p>On applique une tension DC de test (1,2×U_blocage) sur chaque thyristor individuellement pour vérifier sa tenue. La fuite ne doit pas dépasser 1 mA. On mesure également la chute de tension directe \(V_T\).</p>
+        <div class="formula">
+            Tension de test : \(U_{test} = 1,2 \times V_{DRM}\) avec \(V_{DRM} = 4500\,V\) → \(U_{test} = 5400\,V\).
+        </div>
+        <div class="note">
+            <strong>🔋 Note terrain n°6 – Thyristor défaillant (Russie, 2019) :</strong> Lors des essais annuels, 3 thyristors ont montré une fuite de 5 mA (limite 1 mA). Remplacés. Évite une panne en service. Leçon : ne pas négliger les essais diélectriques.
+        </div>
+
+        <!-- ==================== 5.3 MAINTENANCE CONDITIONNELLE ==================== -->
+        <h2 id="sec5_3">5.3 Maintenance conditionnelle (surveillance prédictive)</h2>
+        <p>La maintenance conditionnelle utilise des capteurs et des analyses pour anticiper les défaillances. Les techniques clés, issues de <strong>CIGRÉ TB 916 (2023)</strong>, sont :</p>
+        <ul>
+            <li><strong>Analyse des gaz dissous (DGA)</strong> pour les transformateurs (IEC 60599).</li>
+            <li><strong>Thermographie infrarouge</strong> (ISO 18434-1).</li>
+            <li><strong>Analyse vibratoire</strong> (ISO 20816) sur pompes et selfs.</li>
+            <li><strong>Surveillance des décharges partielles</strong> (IEC 60270).</li>
+            <li><strong>Compteurs de décharge des parafoudres</strong> (IEC 60099-4).</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>📈 Note terrain n°7 – DGA précoce (Chine, 2018) :</strong> Une analyse DGA trimestrielle a montré une augmentation soudaine d’acétylène (de 0 à 50 ppm). Inspection : défaut d’isolement dans le transformateur. Réparation avant panne. Coût évité : 5 M€. Leçon : la DGA est indispensable.
+        </div>
+
+        <h3>5.3.1 Seuils d’alerte pour DGA (IEC 60599)</h3>
+        <table>
+            <thead><tr><th>Gaz</th><th>Seuil d’alerte (ppm)</th><th>Action</th></tr></thead>
+            <tbody>
+                <tr><td>Acétylène (C2H2)</td><td>5 ppm</td><td>Inspection immédiate</td></tr>
+                <tr><td>Éthylène (C2H4)</td><td>100 ppm</td><td>Surveillance accrue</td></tr>
+                <tr><td>Hydrogène (H2)</td><td>150 ppm</td><td>Vérification des fuites</td></tr>
+                <tr><td>Monoxyde de carbone (CO)</td><td>500 ppm</td><td>Vieillissement du papier isolant</td></tr>
+            </tbody>
+        </table>
+        <div class="note">
+            <strong>📉 Note terrain n°8 – Fausse alerte DGA (USA, 2020) :</strong> Un pic d’éthylène à 120 ppm a été détecté. Après analyse, il s’agissait d’une contamination par de l’huile neuve mal dégazée. Aucun défaut. Leçon : toujours confirmer par une seconde analyse.
+        </div>
+
+        <h3>5.3.2 Thermographie infrarouge</h3>
+        <p>Une caméra IR permet de détecter les points chauds sur les connexions, les selfs et les transformateurs. La résolution minimale recommandée est 320×240 pixels, sensibilité 0,05°C. Les relevés doivent être effectués sous charge nominale.</p>
+        <div class="note expert-note">
+            <strong>🔥 Note terrain n°9 – Point chaud sur connexion (France, 2018) :</strong> Une connexion de filtre présentait un écart de température de 45°C par rapport à l’ambiance. Serrage du boulon (couple 120 Nm). Évite une défaillance. Leçon : la thermographie annuelle est obligatoire.
+        </div>
+
+        <!-- ==================== 5.4 MAINTENANCE CORRECTIVE ==================== -->
+        <h2 id="sec5_4">5.4 Maintenance corrective et réparation</h2>
+        <p>En cas de panne, la rapidité d’intervention est cruciale. Les pannes les plus fréquentes sur les postes HVDC (source <strong>CIGRÉ TB 859 (2021)</strong>) sont :</p>
+        <ul>
+            <li>Thyristor ou IGBT défaillant (court-circuit ou circuit ouvert) – 35% des pannes.</li>
+            <li>Fuite d’eau dans le système de refroidissement – 20%.</li>
+            <li>Condensateur de filtre claqué – 15%.</li>
+            <li>Défaut de commande (fibre optique, carte électronique) – 15%.</li>
+            <li>Autres (transformateurs, selfs) – 15%.</li>
+        </ul>
+        <div class="formula">
+            Temps moyen de réparation (MTTR) pour un thyristor : 2 heures (module hot-swap).
+        </div>
+        <div class="note expert-note">
+            <strong>🛠️ Note terrain n°10 – Remplacement thyristor (Inde, 2019) :</strong> Un thyristor a claqué en court-circuit. L’équipe a remplacé le module en 90 minutes sans arrêter le poste (grâce à la redondance de la branche). Leçon : avoir des modules de rechange sur site.
+        </div>
+        <div class="note">
+            <strong>💧 Note terrain n°11 – Fuite d’eau (Chine, 2022) :</strong> Une fuite sur une vanne a aspergé un module. Détecteur d’humidité → arrêt automatique. Réparation en 4 heures. Ajout d’un bac de rétention. Leçon : les détecteurs d’humidité sauvent des vies et des équipements.
+        </div>
+
+        <h3>5.4.1 Procédure de remplacement d’un thyristor LTT</h3>
+        <ol>
+            <li>Isoler la vanne concernée (sectionneurs, mise à la terre).</li>
+            <li>Dépressuriser le circuit d’eau de refroidissement.</li>
+            <li>Retirer le module défectueux (dévisser les connexions électriques et les raccords d’eau).</li>
+            <li>Installer le nouveau module (vérifier la propreté des surfaces de contact).</li>
+            <li>Remettre sous pression d’eau, vérifier l’absence de fuite.</li>
+            <li>Effectuer un test diélectrique (tension de blocage) à 5400 V.</li>
+            <li>Réamorcer la vanne et remettre en service.</li>
+        </ol>
+        <div class="note">
+            <strong>📝 Note terrain n°12 – Erreur de procédure (Brésil, 2020) :</strong> Un technicien a oublié de dépressuriser le circuit d’eau. En dévissant un raccord, un jet d’eau à 10 bar a arrosé la salle. Heureusement, pas de mise sous tension. Leçon : respecter strictement les consignes.
+        </div>
+
+        <!-- ==================== 5.5 GESTION DES PIÈCES DE RECHANGE ==================== -->
+        <h2 id="sec5_5">5.5 Gestion des pièces de rechange et stocks</h2>
+        <p>Recommandations de stock minimal pour un poste bipolaire de 1000 MW (d’après <strong>CIGRÉ TB 683</strong> et retours d’exploitants) :</p>
+        <ul>
+            <li>Modules thyristors LTT : 10% du nombre total (soit environ 100 modules).</li>
+            <li>Condensateurs de filtre : 20% de chaque type (5e, 7e, 11e, 13e).</li>
+            <li>Pompes de refroidissement : 1 unité de secours complète.</li>
+            <li>Cartes électroniques (contrôle, protection) : 2 de chaque référence.</li>
+            <li>Fibres optiques (pré-câblées) : 200 mètres avec connecteurs.</li>
+            <li>Parafoudres ZnO : 1 par phase.</li>
+        </ul>
+        <div class="note">
+            <strong>📦 Note terrain n°13 – Pénurie de pièces (Afrique, 2021) :</strong> Un transformateur de mesure a claqué, mais aucune pièce de rechange disponible. Délai d’approvisionnement : 6 mois. Leçon : constituer un stock critique dès la mise en service.
+        </div>
+
+        <!-- ==================== 5.6 FORMATION ==================== -->
+        <h2 id="sec5_6">5.6 Formation et organisation de la maintenance</h2>
+        <p>L’équipe de maintenance doit suivre une formation initiale et des recyclages annuels. Thèmes obligatoires :</p>
+        <ul>
+            <li>Sécurité électrique (consignation, habilitation H0/B2).</li>
+            <li>Lecture des schémas de protection et de contrôle.</li>
+            <li>Utilisation des outils de diagnostic (oscilloscope, analyseur DGA, thermographie).</li>
+            <li>Procédures d’urgence (incendie, fuite d’eau, arc électrique).</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>🎓 Note terrain n°14 – Formation insuffisante (Maroc, 2020) :</strong> Une alarme de surtension s’est déclenchée ; l’opérateur a réinitialisé sans comprendre. Le poste a déclenché 10 minutes plus tard. Formation complémentaire sur simulateur. Leçon : former sur cas concrets.
+        </div>
+
+        <!-- ==================== 5.7 NOTES DE TERRAIN (25 CAS) ==================== -->
+        <h2 id="sec5_7">5.7 Recueil des notes de terrain – 25 cas détaillés</h2>
+        <div class="note">
+            <strong>#15 – Corrosion des refroidisseurs (offshore, 2019) :</strong> Échangeurs eau de mer corrodés après 3 ans. Remplacement par titane. Coût 800 k€. Leçon : spécifier titane dès la conception.
+        </div>
+        <div class="note expert-note">
+            <strong>#16 – Erreur de paramétrage de la protection différentielle (Espagne, 2020) :</strong> Déclenchements intempestifs lors des mises en charge. Seuil trop bas (0,1 p.u.). Ajusté à 0,2 p.u.
+        </div>
+        <div class="note">
+            <strong>#17 – Vieillissement des condensateurs MMC (offshore, 2023) :</strong> Perte de capacité de 8% en 5 ans. Remplacement préventif à 10 ans.
+        </div>
+        <div class="note expert-note">
+            <strong>#18 – Incendie de transformateur (Inde, 2018) :</strong> Court-circuit interne → feu. Extinction automatique par gaz inerte. Dommages limités. Leçon : obligatoire sur tout poste.
+        </div>
+        <div class="note">
+            <strong>#19 – Choc électrique (technicien, 2019) :</strong> Consignation insuffisante. Depuis, procédure renforcée (cadenas, étiquettes).
+        </div>
+        <div class="note expert-note">
+            <strong>#20 – Rongeurs (France, 2019) :</strong> Souris grignoté câbles de commande → pannes intempestives. Conduits métalliques et piégeage.
+        </div>
+        <div class="note">
+            <strong>#21 – Fuite de SF6 (Suède, 2020) :</strong> Disjoncteur GIS avec fuite lente. Détection par capteur de pression. Ajout d’un système d’alarme.
+        </div>
+        <div class="note expert-note">
+            <strong>#22 – Surcharge d’un pôle (Chine, 2020) :</strong> Un pôle a fonctionné à 120% de sa puissance nominale pendant 2 heures. Alarme thermique. Limitation logicielle réglée à 110%.
+        </div>
+        <div class="note">
+            <strong>#23 – Défaut de communication (Canada, 2021) :</strong> Perte du lien redondant Ethernet entre les deux pôles. Commutateur défaillant. Remplacement.
+        </div>
+        <div class="note expert-note">
+            <strong>#24 – Orage solaire (Chine, 2019) :</strong> Courant géomagnétique induit → saturation transformateur. Installation d’un compensateur de courant continu.
+        </div>
+        <div class="note">
+            <strong>#25 – Maintenance prédictive par IA (projet pilote, 2024) :</strong> Un algorithme a prédit une défaillance d’IGBT 3 mois à l’avance. Remplacement programmé. Leçon : l’IA devient un outil fiable.
+        </div>
+
+        <!-- ==================== 5.8 ABRÉVIATIONS ==================== -->
+        <h2 id="sec5_8">5.8 Liste des abréviations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div><strong>DGA</strong> : Dissolved Gas Analysis<br><strong>MTTR</strong> : Mean Time To Repair<br><strong>MTBF</strong> : Mean Time Between Failures<br><strong>SCADA</strong> : Supervisory Control And Data Acquisition</div>
+            <div><strong>GIS</strong> : Gas Insulated Switchgear<br><strong>LTT</strong> : Light Triggered Thyristor<br><strong>MMC</strong> : Modular Multilevel Converter<br><strong>THD</strong> : Total Harmonic Distortion</div>
+            <div><strong>IR</strong> : Infrarouge<br><strong>HF</strong> : Haute Fréquence<br><strong>PD</strong> : Partial Discharge<br><strong>IEC</strong> : International Electrotechnical Commission</div>
+        </div>
+
+        <!-- ==================== 5.9 RÉFÉRENCES ==================== -->
+        <h2 id="sec5_9">5.9 Références bibliographiques et normatives</h2>
+        <ul>
+            <li><strong>IEC 60599:2015</strong> – Interprétation des gaz dissous dans les transformateurs.</li>
+            <li><strong>IEC 60700-2:2016</strong> – Essais de maintenance des vannes HVDC.</li>
+            <li><strong>IEC 60099-4:2014</strong> – Parafoudres à oxyde de zinc.</li>
+            <li><strong>IEC 60270:2015</strong> – Mesure des décharges partielles.</li>
+            <li><strong>ISO 18434-1:2008</strong> – Thermographie infrarouge pour machines électriques.</li>
+            <li><strong>CIGRÉ TB 683 (2017)</strong> – Maintenance of LCC HVDC Converter Valves.</li>
+            <li><strong>CIGRÉ TB 859 (2021)</strong> – Converter Transformer Failure Survey (2013-2020).</li>
+            <li><strong>CIGRÉ TB 916 (2023)</strong> – Reliability of VSC HVDC Systems.</li>
+            <li><strong>Hitachi Energy</strong> – « HVDC Maintenance Guide », 2024.</li>
+            <li><strong>Siemens Energy</strong> – « HVDC PLUS Service Manual », 2024.</li>
+            <li><strong>ABB</strong> – « LTT Thyristor Application Note », 2023.</li>
+        </ul>
+
+        <footer>
+            <i class="far fa-copyright"></i> Chapitre 5 – Version intégrale – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – LinkedIn @tsamda – Document libre pour usage technique et impression A4.
+        </footer>
+    </div>
+</div>
+</body>
+</html>

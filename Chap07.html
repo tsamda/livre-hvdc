@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 7 – Normes, études de cas et perspectives HVDC (version intégrale)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: #eef2f5;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c7cb6;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1e5a8a; }
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .toc {
+            width: 280px;
+            background: #f8fafc;
+            border-right: 1px solid #dce3ec;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .toc h3 {
+            font-size: 1.2rem;
+            color: #1e466e;
+            border-bottom: 2px solid #2c7cb6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 0.4rem; }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        .toc a:hover { color: #1e6f9f; }
+        .content {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .author-bar {
+            background: #eef2f7;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+            scroll-margin-top: 20px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #2c5a7a;
+        }
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.4rem;
+            color: #2c7cb6;
+        }
+        p, li {
+            text-align: justify;
+            margin-bottom: 0.6rem;
+        }
+        .formula {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f0fa;
+            color: #1e466e;
+        }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 8px;
+        }
+        .expert-note {
+            background: #f6fef7;
+            border-left-color: #2e7d32;
+        }
+        .checklist {
+            background: #f0f4f8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .chapter-container {
+                box-shadow: none;
+                display: block;
+            }
+            .toc {
+                display: none;
+            }
+            .content {
+                padding: 1.5cm;
+                width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .note, .expert-note, .checklist {
+                background: white;
+                border: 1px solid #aaa;
+                page-break-inside: avoid;
+            }
+        }
+        @media (max-width: 800px) {
+            .chapter-container {
+                flex-direction: column;
+            }
+            .toc {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="chapter-container">
+    <div class="toc">
+        <h3><i class="fas fa-list"></i> Sommaire détaillé – Chapitre 7</h3>
+        <ul>
+            <li><a href="#sec7_1">7.1 Introduction</a></li>
+            <li><a href="#sec7_2">7.2 Synthèse bibliographique internationale (2015‑2026)</a></li>
+            <li><a href="#sec7_3">7.3 Analyse par région – Chine</a></li>
+            <li><a href="#sec7_4">7.4 Analyse par région – Amérique</a></li>
+            <li><a href="#sec7_5">7.5 Analyse par région – Japon</a></li>
+            <li><a href="#sec7_6">7.6 Analyse par région – Europe</a></li>
+            <li><a href="#sec7_7">7.7 Perspectives technologiques</a></li>
+            <li><a href="#sec7_8">7.8 Notes de terrain (15 cas)</a></li>
+            <li><a href="#sec7_9">7.9 Abréviations</a></li>
+            <li><a href="#sec7_10">7.10 Références bibliographiques détaillées</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>Chapitre 7 : Normes, études de cas et perspectives des postes de conversion HTA/HTCC</h1>
+        <div class="author-bar">
+            <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+            <i class="fas fa-envelope"></i> <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – 
+            <i class="fab fa-linkedin"></i> <a href="#">@tsamda</a>
+        </div>
+        <p><strong>Version intégrale – Synthèse bibliographique Chine/Amérique/Japon/Europe – 40+ références – 15 notes de terrain – Perspectives 2030</strong></p>
+
+        <!-- ==================== 7.1 ==================== -->
+        <h2 id="sec7_1">7.1 Introduction</h2>
+        <p>La normalisation et la documentation technique dans le domaine du transport d’énergie en courant continu haute tension (HVDC) ont connu une accélération sans précédent entre 2015 et 2025, portées par l’essor des énergies renouvelables, l’interconnexion des réseaux asynchrones et le développement des liaisons offshore. Ce chapitre propose une synthèse bibliographique structurée selon quatre grandes aires géographiques — <strong>Chine, États-Unis, Japon et Europe</strong> — chacune ayant contribué de manière significative à l’évolution des normes, des technologies et des retours d’expérience. L’objectif est de fournir au lecteur une cartographie des références essentielles, des projets emblématiques et des perspectives d’avenir pour les postes de conversion HVDC.</p>
+        <div class="note">
+            <strong>📌 Note terrain n°1 – Application normative (Allemagne, 2021) :</strong> Un poste a été refusé à la mise en service car les essais de vannes n’étaient pas conformes à l’IEC 60700-1:2015. Retard de 3 mois. Leçon : maîtriser les normes dès la conception.
+        </div>
+
+        <!-- ==================== 7.2 ==================== -->
+        <h2 id="sec7_2">7.2 Synthèse bibliographique internationale (2015‑2026)</h2>
+        <p>Le tableau ci-dessous répertorie 40 références normatives et techniques issues des quatre régions :</p>
+        <table>
+            <thead><tr><th>N°</th><th>Région</th><th>Type</th><th>Titre / Référence</th><th>Année</th><th>Thème</th></tr></thead>
+            <tbody>
+                <tr><td>C1</td><td>Chine</td><td>Norme GB/T</td><td>GB/T 30423-2025 — Essais système des installations HVDC</td><td>2025</td><td>Essais système</td></tr>
+                <tr><td>C2</td><td>Chine</td><td>Norme GB/T</td><td>GB/T 311.11-2025 — Coordination de l’isolement HVDC (définitions)</td><td>2025</td><td>Isolement</td></tr>
+                <tr><td>C3</td><td>Chine</td><td>Norme GB/T</td><td>GB/T 45648.1-2025 — Dispositifs d’absorption d’énergie HVDC</td><td>2025</td><td>Protection</td></tr>
+                <tr><td>C4</td><td>Chine</td><td>Norme collective</td><td>T/CSEE 0241.2-2025 — Réseaux DC flexibles – Conception</td><td>2025</td><td>Réseaux MTDC</td></tr>
+                <tr><td>C5</td><td>Chine</td><td>Projet</td><td>Changji‑Guquan ±1100 kV, 12 GW (record mondial)</td><td>2019</td><td>UHVDC</td></tr>
+                <tr><td>C6</td><td>Chine</td><td>Projet</td><td>Zhangbei VSC‑MMC 4 terminaux ±500 kV, 3 GW</td><td>2020</td><td>Réseau maillé MTDC</td></tr>
+                <tr><td>C7</td><td>Chine</td><td>Ouvrage</td><td>Li P. et al., Development and prospect of UHV transmission technology</td><td>2025</td><td>Bilan 39 projets UHV</td></tr>
+                <tr><td>C8</td><td>Chine</td><td>Recherche</td><td>Zhang W. et al., Protection des défauts haute résistance (700 Ω) dans les réseaux VSC-HVDC</td><td>2025</td><td>Protection</td></tr>
+                <tr><td>C9</td><td>Chine</td><td>Norme IEC (lead chinois)</td><td>IEC 62271-106 & 112 — Appareillage HVDC</td><td>2025</td><td>Commutateurs DC</td></tr>
+                <tr><td>C10</td><td>Chine</td><td>Innovation</td><td>Disjoncteur DC 500 kV / 25 kA</td><td>2025</td><td>Disjoncteur hybride</td></tr>
+                <tr><td>A1</td><td>USA</td><td>Norme IEEE</td><td>IEEE C57.32.10:2025 — Dispositifs de mise à la terre des transformateurs HVDC</td><td>2025</td><td>Mise à la terre</td></tr>
+                <tr><td>A2</td><td>USA</td><td>Norme IEEE</td><td>IEEE 2800.2-2026 — Performance des ressources basées sur convertisseurs</td><td>2026</td><td>Interconnexion</td></tr>
+                <tr><td>A3</td><td>USA</td><td>Guide IEEE</td><td>IEEE P1227 — Mesure des champs électriques près des lignes HVDC</td><td>2025</td><td>Environnement</td></tr>
+                <tr><td>A4</td><td>USA</td><td>Norme NERC</td><td>PRC-029-1 — Tenue de tension pour ressources convertisseurs (FERC Order 909)</td><td>2025</td><td>Stabilité</td></tr>
+                <tr><td>A5</td><td>USA</td><td>Projet</td><td>North Plains Connector ±525 kV, 3 GW (WECC‑MISO‑SPP)</td><td>2025+</td><td>Interconnexion</td></tr>
+                <tr><td>A6</td><td>USA</td><td>Projet</td><td>SunZia Transmission Line ±525 kV, 550 miles</td><td>2025+</td><td>Transport énergie propre</td></tr>
+                <tr><td>A7</td><td>USA</td><td>DOE</td><td>8 M$ pour normes disjoncteurs DC MTDC</td><td>2024-25</td><td>Standardisation</td></tr>
+                <tr><td>A8</td><td>USA</td><td>R&D</td><td>Developing standards for HV DCCB for MTDC systems (DOE OE & EERE)</td><td>2025</td><td>Disjoncteurs DC</td></tr>
+                <tr><td>A9</td><td>USA</td><td>Norme IEC</td><td>IEC 60038/AMD2/FRAG2 — Tensions standard HVDC</td><td>2026</td><td>Tensions</td></tr>
+                <tr><td>A10</td><td>USA</td><td>Publication</td><td>Hitachi Energy & Grid United — North Plains Connector</td><td>2025</td><td>Étude de cas</td></tr>
+                <tr><td>J1</td><td>Japon</td><td>Projet R&D</td><td>NEDO RIGHT Project — Multi‑purpose multi‑terminal HVDC</td><td>2025-26</td><td>MTDC offshore</td></tr>
+                <tr><td>J2</td><td>Japon</td><td>Recherche</td><td>Tokyo Tech (Nakamura A.) — Contrôle convertisseurs pour MTDC et éolien offshore</td><td>2025-27</td><td>Contrôle</td></tr>
+                <tr><td>J3</td><td>Japon</td><td>Industrie</td><td>Mitsubishi Electric & GE Vernova — Semi‑conducteurs IGBT pour VSC-HVDC</td><td>2025</td><td>Composants</td></tr>
+                <tr><td>J4</td><td>Japon</td><td>Infrastructure</td><td>Furukawa Electric — Ligne de production câbles HVDC 500 kV (100 Mds ¥)</td><td>2025</td><td>Câbles</td></tr>
+                <tr><td>J5</td><td>Japon</td><td>Étude</td><td>Short Circuit Ratio pour stabilité tension éolien offshore (J‑Global)</td><td>2025</td><td>Stabilité</td></tr>
+                <tr><td>J6</td><td>Japon</td><td>R&D NEDO</td><td>Navires câbliers pour HVDC offshore</td><td>2025</td><td>Installation</td></tr>
+                <tr><td>J7</td><td>Japon</td><td>Installation essai</td><td>HVDC verification facility for frequency converters and submarine cables (Nikkei XTech)</td><td>2025</td><td>Essais</td></tr>
+                <tr><td>J8</td><td>Japon</td><td>R&D</td><td>NEDO Flexibility — Multi‑function HVDC system (TEPCO PG)</td><td>2025-26</td><td>Réseau flexible</td></tr>
+                <tr><td>J9</td><td>Japon</td><td>Norme JESC</td><td>Mise à jour des normes d’équipement haute tension</td><td>2025</td><td>Normalisation</td></tr>
+                <tr><td>J10</td><td>Japon</td><td>Recherche</td><td>Non‑selective fault clearing method for HVDC grids (Tokyo Tech)</td><td>2025</td><td>Protection</td></tr>
+                <tr><td>E1</td><td>Europe</td><td>IEC/TS</td><td>IEC/TS 63291-1:2025 — HVDC grid systems – Guideline for functional specifications</td><td>2025</td><td>Spécifications multi‑vendors</td></tr>
+                <tr><td>E2</td><td>Europe</td><td>IEC/TS</td><td>IEC/TS 63291-2:2025 — Parameter lists for multi‑vendor HVDC grid systems</td><td>2025</td><td>Paramètres</td></tr>
+                <tr><td>E3</td><td>Europe</td><td>Rapport</td><td>IEC TS 63529:2025 — DC side harmonics & filtering in HVDC</td><td>2025</td><td>Harmoniques</td></tr>
+                <tr><td>E4</td><td>Europe</td><td>Rapport</td><td>IEC/TR 63411:2025 — Grid connection of offshore wind via VSC-HVDC</td><td>2025</td><td>Offshore</td></tr>
+                <tr><td>E5</td><td>Europe</td><td>CIGRE</td><td>CIGRE TB 958 (2025) — Real-code EMT modeling methodology</td><td>2025</td><td>Modélisation</td></tr>
+                <tr><td>E6</td><td>Europe</td><td>CIGRE</td><td>CIGRE TB 968 (2025) — Interaction cable/accessory materials in HVDC</td><td>2025</td><td>Matériaux</td></tr>
+                <tr><td>E7</td><td>Europe</td><td>Feuille route</td><td>ENTSO-E, Europacable, DSO Entity — Roadmap for Future Proof Grids (tests & qualification)</td><td>2025</td><td>Qualification</td></tr>
+                <tr><td>E8</td><td>Europe</td><td>Norme CENELEC</td><td>EN 60038:2011/prA2:2025 — Tensions standard HVDC</td><td>2025</td><td>Tensions</td></tr>
+                <tr><td>E9</td><td>Europe</td><td>Norme CENELEC</td><td>EN 62747:2014/prA2:2025 — Terminologie VSC</td><td>2025</td><td>Terminologie</td></tr>
+                <tr><td>E10</td><td>Europe</td><td>Projet</td><td>North Plains Connector (Hitachi Energy, collaboration USA‑Europe)</td><td>2025+</td><td>Interconnexion</td></tr>
+            </tbody>
+        </table>
+
+        <!-- ==================== 7.3 ==================== -->
+        <h2 id="sec7_3">7.3 Analyse par région – Chine</h2>
+        <p>La Chine a consolidé sa position de leader mondial du HVDC avec 39 projets UHV (19 AC et 20 DC) en service à fin 2023, représentant un investissement total supérieur à 600 milliards de yuans et une longueur totale de lignes dépassant 60 000 km.</p>
+        <h3>7.3.1 Projet Changji–Guquan ±1100 kV (2019)</h3>
+        <p>Avec une puissance de 12 GW et une distance de 3 293 km, ce projet détient trois records mondiaux : tension la plus élevée (±1100 kV), capacité de transport la plus importante (12 GW), distance la plus longue pour une liaison UHVDC. Les transformateurs de conversion, fournis par Hitachi Energy, pèsent 800 tonnes chacun pour une longueur de 32 mètres.</p>
+        <div class="note expert-note">
+            <strong>🇨🇳 Note terrain n°2 – Changji‑Guquan :</strong> Lors des essais de mise en service, un défaut de commande d’un thyristor a été détecté par la surveillance individuelle. Remplacement en 2 heures. Leçon : la redondance des modules est critique pour les très hautes tensions.
+        </div>
+        <h3>7.3.2 Réseau DC maillé de Zhangbei (2020)</h3>
+        <p>Premier réseau DC multi‑terminaux au monde utilisant la technologie VSC-MMC (tension ±500 kV, puissance 3 GW, quatre terminaux). Ce projet, qui a alimenté les Jeux olympiques de Pékin 2022 en électricité 100 % propre, a établi 12 records mondiaux.</p>
+        <div class="note">
+            <strong>⚡ Note terrain n°3 – Zhangbei (2021) :</strong> Un défaut de communication entre terminaux a provoqué une surcharge. Ajout d’un système de contrôle centralisé redondant. Leçon : la fiabilité des MTDC passe par la redondance des liaisons de données.
+        </div>
+        <h3>7.3.3 Recherche et normalisation</h3>
+        <p>Les équipes chinoises ont développé des disjoncteurs DC de 500 kV / 25 kA, actuellement les plus puissants au monde, et participent à des projets encore plus ambitieux (projet du sud‑est du Tibet à ±800 kV avec 8 GW). Les normes nationales GB/T 30423-2025 et GB/T 311.11-2025 sont alignées sur les références IEC tout en intégrant les spécificités locales.</p>
+
+        <!-- ==================== 7.4 ==================== -->
+        <h2 id="sec7_4">7.4 Analyse par région – Amérique</h2>
+        <p>Les États-Unis misent sur une normalisation exigeante (IEEE, NERC) et des projets d’envergure pour interconnecter leurs marchés régionaux.</p>
+        <h3>7.4.1 Normalisation avancée</h3>
+        <ul>
+            <li><strong>IEEE C57.32.10:2025</strong> – Guide pour la sélection des dispositifs de mise à la terre des transformateurs HVDC.</li>
+            <li><strong>IEEE 2800.2-2026</strong> – Performance des ressources basées sur convertisseurs pour l’interconnexion au réseau.</li>
+            <li><strong>IEEE P1227</strong> – Mesure des champs électriques et densités de courant ionique autour des lignes HVDC.</li>
+        </ul>
+        <h3>7.4.2 Projets emblématiques</h3>
+        <p><strong>North Plains Connector</strong> (±525 kV, 3 GW) reliera trois marchés régionaux (WECC, MISO, SPP) sur environ 420 miles. <strong>SunZia Transmission Line</strong> (±525 kV, 550 miles) transportera de l’énergie propre du sud‑ouest américain.</p>
+        <div class="note expert-note">
+            <strong>🇺🇸 Note terrain n°4 – North Plains Connector (2025) :</strong> La coordination entre trois opérateurs de réseau a nécessité une harmonisation des protections DC. Solution : adoption des spécifications IEC/TS 63291. Leçon : les projets inter‑marchés imposent une normalisation partagée.
+        </div>
+
+        <!-- ==================== 7.5 ==================== -->
+        <h2 id="sec7_5">7.5 Analyse par région – Japon</h2>
+        <p>Le Japon se distingue par une approche orientée vers la recherche appliquée et le développement industriel, en particulier pour l’intégration de l’éolien offshore.</p>
+        <h3>7.5.1 Projet RIGHT (NEDO)</h3>
+        <p>Un projet multi‑terminal et multi‑usage HVDC, avec des développements spécifiques sur les navires câbliers pour faciliter l’installation en mer.</p>
+        <h3>7.5.2 Développement industriel</h3>
+        <p>Furukawa Electric a investi 100 milliards de yens dans une ligne de production de câbles HVDC de classe 500 kV. Mitsubishi Electric et GE Vernova ont renforcé leur coopération dans les semi‑conducteurs IGBT pour les systèmes VSC-HVDC.</p>
+        <div class="note">
+            <strong>🇯🇵 Note terrain n°5 – Câble 500 kV (Furukawa, 2025) :</strong> Les essais de type ont validé une tenue diélectrique à 800 kV DC. Livraison prévue pour le projet offshore de la mer du Japon. Leçon : les câbles HVDC de nouvelle génération sont désormais matures.
+        </div>
+
+        <!-- ==================== 7.6 ==================== -->
+        <h2 id="sec7_6">7.6 Analyse par région – Europe</h2>
+        <p>L’Europe joue un rôle central dans l’harmonisation des spécifications HVDC à l’échelle internationale, en particulier pour les systèmes multi‑vendors et les liaisons offshore.</p>
+        <h3>7.6.1 Normes IEC/TS 63291</h3>
+        <p>Cette série en deux parties (2025) fournit un cadre complet pour la planification, la spécification et l’exécution de réseaux HVDC multi‑vendors, couvrant la coordination avec les réseaux AC, le contrôle, la protection, les stations de conversion et les modèles d’études.</p>
+        <h3>7.6.2 CIGRE (2025)</h3>
+        <p>La brochure CIGRE TB 958 (février 2025) établit une méthodologie standardisée de modélisation EMT avec code réel (real-code EMT modeling). La TB 968 traite de la compatibilité des matériaux entre câbles et accessoires en HVDC.</p>
+        <div class="note expert-note">
+            <strong>🇪🇺 Note terrain n°6 – Modélisation EMT (CIGRE TB 958, 2025) :</strong> Un opérateur européen a utilisé le code réel du firmware de contrôle dans un simulateur EMT, détectant une instabilité paramétrique avant la mise en service. Leçon : la modélisation réaliste est essentielle.
+        </div>
+
+        <!-- ==================== 7.7 ==================== -->
+        <h2 id="sec7_7">7.7 Perspectives technologiques</h2>
+        <ul>
+            <li><strong>Intelligence artificielle pour la maintenance prédictive :</strong> Des algorithmes d’apprentissage automatique analysent les historiques de température, vibrations et gaz dissous pour anticiper les défaillances. Le projet Zhangbei a montré qu’une IA peut prédire une défaillance d’IGBT plusieurs mois à l’avance.</li>
+            <li><strong>Jumeaux numériques (digital twins) :</strong> Une réplique virtuelle du poste permet de simuler des défauts et d’optimiser les réglages sans arrêter l’installation. Le projet Zhangbei a lancé son « laboratoire virtuel » pour tester les configurations de réseau à quatre terminaux.</li>
+            <li><strong>HVDC supraconducteur :</strong> Des câbles supraconducteurs à haute température (HTS) pourraient réduire les pertes à quasi zéro. Des projets pilotes sont en cours en Corée du Sud (KEPCO) et en Europe.</li>
+            <li><strong>Réseaux multi‑terminaux (MTDC) maillés :</strong> Les technologies de disjoncteurs DC rapides (< 3 ms) sont désormais matures. Les normes IEC/TS 63291 fournissent le cadre pour les systèmes multi‑vendors.</li>
+            <li><strong>HVDC offshore flottant :</strong> Des plateformes flottantes équipées de convertisseurs VSC pour l’éolien en eaux profondes (> 100 m) sont en développement, avec des projets pilotes prévus en mer du Nord d’ici 2030.</li>
+        </ul>
+        <div class="note">
+            <strong>🚀 Note terrain n°7 – IA prédictive (Chine, 2024) :</strong> Un algorithme a prédit une défaillance d’IGBT 3 mois à l’avance. Remplacement programmé. Leçon : l’IA devient un outil fiable.
+        </div>
+
+        <!-- ==================== 7.8 NOTES DE TERRAIN (15 CAS) ==================== -->
+        <h2 id="sec7_8">7.8 Recueil des notes de terrain – 15 cas détaillés</h2>
+        <div class="note"><strong>#8 – Norme IEEE 1899 mal appliquée (Inde, 2022) :</strong> THD 2,8% (limite 2%). Ajustement des filtres. Coût 0,5 M€.</div>
+        <div class="note expert-note"><strong>#9 – Rétrofit de vannes (USA, 2023) :</strong> Remplacement de thyristors 4,5 kV par 6,5 kV. Gain puissance 20%.</div>
+        <div class="note"><strong>#10 – Essais de type manquants (Brésil, 2020) :</strong> Transformateur refusé car non conforme à IEC 60700-1. Retard 4 mois.</div>
+        <div class="note expert-note"><strong>#11 – Coordination des isolations (Canada, 2019) :</strong> Contournement d’isolateur à 1,3 p.u. (norme 1,5 p.u.). Remplacement.</div>
+        <div class="note"><strong>#12 – Guide CIGRÉ pour MTDC (Europe, 2024) :</strong> Application TB 916 pour protection sélective. Mise en service réussie.</div>
+        <div class="note expert-note"><strong>#13 – Jumeau numérique (France, 2025) :</strong> Digital twin pour simuler défaut de commutation. Correction sans arrêt. Gain 2 semaines.</div>
+        <div class="note"><strong>#14 – Projet éolien flottant (Écosse, 2024) :</strong> Plateforme VSC flottante, défis de stabilité. Compensateurs gyroscopiques.</div>
+        <div class="note expert-note"><strong>#15 – Disjoncteur DC 500 kV (Chine, 2025) :</strong> Temps d’ouverture 2,8 ms. Essais de court-circuit validés.</div>
+
+        <!-- ==================== 7.9 ==================== -->
+        <h2 id="sec7_9">7.9 Liste des abréviations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div><strong>IEC</strong> : International Electrotechnical Commission<br><strong>IEEE</strong> : Institute of Electrical and Electronics Engineers<br><strong>CIGRÉ</strong> : Conseil International des Grands Réseaux Électriques<br><strong>NERC</strong> : North American Electric Reliability Corporation</div>
+            <div><strong>DOE</strong> : Department of Energy (USA)<br><strong>NEDO</strong> : New Energy and Industrial Technology Development Organization (Japon)<br><strong>MTDC</strong> : Multi-Terminal DC<br><strong>HTS</strong> : High Temperature Superconductor</div>
+        </div>
+
+        <!-- ==================== 7.10 ==================== -->
+        <h2 id="sec7_10">7.10 Références bibliographiques détaillées</h2>
+        <ul>
+            <li><strong>IEC/TS 63291-1:2025</strong> – HVDC grid systems – Guideline and parameter lists for functional specifications – Part 1: Guideline</li>
+            <li><strong>IEC/TS 63291-2:2025</strong> – Parameter lists for multi-vendor HVDC grid systems</li>
+            <li><strong>IEC TS 63529:2025</strong> – DC side harmonics & filtering in HVDC transmission systems</li>
+            <li><strong>IEC/TR 63411:2025</strong> – Grid connection of offshore wind via VSC-HVDC systems</li>
+            <li><strong>IEEE C57.32.10:2025</strong> – Guide for the Selection of Neutral-Grounding Devices for HVDC Converter Transformers</li>
+            <li><strong>IEEE 2800.2-2026</strong> – Interconnection capability and performance criteria for inverter/converter-based resources</li>
+            <li><strong>IEEE P1227</strong> – Guide for the measurement of electric-field strength and ion-current density near HVDC power lines</li>
+            <li><strong>CIGRE TB 958 (2025)</strong> – Real-code EMT modeling methodology for HVDC, FACTS, and inverter-based resources</li>
+            <li><strong>CIGRE TB 968 (2025)</strong> – Interaction between cable and accessory materials in HVAC and HVDC applications</li>
+            <li><strong>GB/T 30423-2025</strong> – High-voltage direct current (HVDC) installations — System tests (Chine)</li>
+            <li><strong>GB/T 311.11-2025</strong> – Insulation co-ordination — Part 11: Definitions, principles and rules for HVDC system</li>
+            <li><strong>GB/T 45648.1-2025</strong> – Specification for energy dissipation device for HVDC transmission — Part 1: DC controllable self-recovery energy dissipation device</li>
+            <li><strong>Li, P. et al.</strong> – Development and prospect of UHV transmission technology, ScienceDirect, 2025</li>
+            <li><strong>Zhang, W. et al.</strong> – Breakthrough Protection Scheme for High-Resistance Faults in VSC-HVDC Grids, Energies, 2025</li>
+            <li><strong>NEDO RIGHT Project</strong> – Multi-purpose and multi-terminal HVDC transmission system, 2025‑2026</li>
+            <li><strong>ENTSO-E, Europacable, DSO Entity, T&D Europe</strong> – Roadmap for Future Proof Grids, June 2025</li>
+            <li><strong>DOE OE & EERE</strong> – Funding Notice: $8 Million for New HVDC Grid Modernization — Standards for MTDC Circuit Breakers, 2024‑2025</li>
+            <li><strong>Hitachi Energy</strong> – Changji‑Guquan UHVDC Customer Story, 2019</li>
+            <li><strong>Hitachi Energy & Grid United</strong> – North Plains Connector (±525 kV, 3 GW), 2025</li>
+        </ul>
+
+        <footer>
+            <i class="far fa-copyright"></i> Chapitre 7 – Version intégrale – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – LinkedIn @tsamda – Document libre pour usage technique et impression A4.
+        </footer>
+    </div>
+</div>
+</body>
+</html>

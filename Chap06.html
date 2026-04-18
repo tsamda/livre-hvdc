@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 6 – Dépannage avancé et analyse de défauts (avec principes d'exploitation et maintenance)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Times New Roman', serif;
+            background: #eef2f5;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c7cb6;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1e5a8a; }
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .toc {
+            width: 280px;
+            background: #f8fafc;
+            border-right: 1px solid #dce3ec;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .toc h3 {
+            font-size: 1.2rem;
+            color: #1e466e;
+            border-bottom: 2px solid #2c7cb6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 0.4rem; }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            display: block;
+            padding: 0.2rem 0;
+        }
+        .toc a:hover { color: #1e6f9f; }
+        .content {
+            flex: 1;
+            padding: 2rem 2.2rem;
+            background: white;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #1a3a5c;
+            border-bottom: 2px solid #2c7cb6;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .author-bar {
+            background: #eef2f7;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.9rem;
+            border: 1px solid #cbdde9;
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2c7cb6;
+            padding-left: 1rem;
+            color: #1a3a5c;
+            scroll-margin-top: 20px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #2c5a7a;
+        }
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.4rem;
+            color: #2c7cb6;
+        }
+        p, li { text-align: justify; margin-bottom: 0.6rem; }
+        .formula {
+            background: #f4f9fe;
+            padding: 0.8rem;
+            border-left: 4px solid #2c7cb6;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #bfcfdf;
+            padding: 8px;
+            vertical-align: top;
+        }
+        th { background: #e6f0fa; color: #1e466e; }
+        .note {
+            background: #fffef7;
+            border-left: 5px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 8px;
+        }
+        .expert-note {
+            background: #f6fef7;
+            border-left-color: #2e7d32;
+        }
+        .checklist {
+            background: #f0f4f8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ec;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .chapter-container { box-shadow: none; display: block; }
+            .toc { display: none; }
+            .content { padding: 1.5cm; width: 100%; }
+            .print-btn { display: none; }
+            .note, .expert-note, .checklist { background: white; border: 1px solid #aaa; page-break-inside: avoid; }
+        }
+        @media (max-width: 800px) {
+            .chapter-container { flex-direction: column; }
+            .toc { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #ddd; }
+            .print-btn { top: 10px; right: 10px; padding: 6px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print();"><i class="fas fa-print"></i> Imprimer / PDF</button>
+<div class="chapter-container">
+    <div class="toc">
+        <h3><i class="fas fa-list"></i> Sommaire détaillé – Chapitre 6</h3>
+        <ul>
+            <li><a href="#sec6_1">6.1 Principes généraux du dépannage HVDC</a></li>
+            <li><a href="#sec6_2">6.2 Principes d’exploitation courante pour la prévention des défauts</a></li>
+            <li><a href="#sec6_3">6.3 Maintenance préventive et conditionnelle appliquée au dépannage</a></li>
+            <li><a href="#sec6_4">6.4 Analyse des enregistreurs de défauts</a></li>
+            <li><a href="#sec6_5">6.5 Défauts de commutation LCC</a></li>
+            <li><a href="#sec6_6">6.6 Défauts internes des vannes (thyristors/IGBT)</a></li>
+            <li><a href="#sec6_7">6.7 Défauts sur la ligne DC (arc, court-circuit)</a></li>
+            <li><a href="#sec6_8">6.8 Surtensions transitoires et parafoudres</a></li>
+            <li><a href="#sec6_9">6.9 Défauts des transformateurs et selfs</a></li>
+            <li><a href="#sec6_10">6.10 Défauts des systèmes auxiliaires</a></li>
+            <li><a href="#sec6_11">6.11 Procédures de diagnostic rapide</a></li>
+            <li><a href="#sec6_12">6.12 Notes de terrain (20 cas détaillés)</a></li>
+            <li><a href="#sec6_13">6.13 Abréviations</a></li>
+            <li><a href="#sec6_14">6.14 Références bibliographiques</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>Chapitre 6 : Dépannage avancé et analyse de défauts des postes de conversion HTA/HTCC</h1>
+        <div class="author-bar">
+            <i class="fas fa-user-tie"></i> <strong>Auteur : Mr. TSAMDA, A – Electrical engineer</strong> – 
+            <i class="fas fa-envelope"></i> <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – 
+            <i class="fab fa-linkedin"></i> <a href="#">@tsamda</a>
+        </div>
+        <p><strong>Version intégrale – 20 notes de terrain – Méthodologies de diagnostic – Principes d’exploitation et maintenance</strong></p>
+
+        <!-- ==================== 6.1 ==================== -->
+        <h2 id="sec6_1">6.1 Principes généraux du dépannage HVDC</h2>
+        <p>Le dépannage d’un poste HVDC requiert une approche méthodique. La première étape consiste à collecter toutes les informations disponibles : messages d’alarme, enregistreurs de défauts, rapports d’exploitation. Selon le <strong>CIGRÉ TB 683 (2017)</strong>, plus de 80% des défauts peuvent être diagnostiqués par l’analyse des formes d’onde.</p>
+        <div class="checklist">
+            <strong>Check-list initiale avant toute intervention :</strong><br>
+            ☐ Consulter l’historique des alarmes (SCADA)<br>
+            ☐ Télécharger les enregistreurs de défauts (au moins 10 cycles avant et après)<br>
+            ☐ Relever les températures et les pressions (eau, SF6)<br>
+            ☐ Vérifier l’état des voyants locaux (vannes, protections)<br>
+            ☐ Isoler la partie défectueuse (consignation)
+        </div>
+        <div class="note">
+            <strong>📌 Note terrain n°1 – Dépannage désorganisé (USA, 2018) :</strong> Une équipe a passé 8 heures à chercher un défaut sans consulter les enregistreurs. Une fois les formes d’onde analysées, le défaut était évident (court-circuit dans un filtre). Leçon : toujours commencer par les enregistreurs.
+        </div>
+
+        <!-- ==================== 6.2 ==================== -->
+        <h2 id="sec6_2">6.2 Principes d’exploitation courante pour la prévention des défauts</h2>
+        <p>Une exploitation rigoureuse permet de prévenir de nombreux défauts. Les actions quotidiennes et hebdomadaires suivantes sont recommandées par <strong>IEC 61803</strong> et <strong>Hitachi Energy</strong> :</p>
+        <ul>
+            <li><strong>Surveillance des grandeurs électriques</strong> : comparaison des courants DC des deux pôles (déséquilibre < 1%), vérification des angles α et γ (γ > 15° en permanence).</li>
+            <li><strong>Contrôle thermographique</strong> : relevé hebdomadaire des températures des connexions, vannes et transformateurs. Une augmentation de 10°C par rapport à la moyenne justifie une inspection.</li>
+            <li><strong>Analyse des gaz dissous (DGA)</strong> : prélèvement mensuel sur les transformateurs de conversion. Tout dépassement des seuils IEC 60599 doit déclencher une alarme.</li>
+            <li><strong>Vérification des systèmes auxiliaires</strong> : test de démarrage des pompes de secours, contrôle de la conductivité de l’eau (< 0,5 µS/cm), pression SF6 des disjoncteurs.</li>
+            <li><strong>Tenue d’un journal de bord</strong> : consigner toute anomalie, même mineure, pour détecter des tendances (ex : augmentation progressive de l’ondulation du courant).</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>📊 Note terrain n°2 – Détection précoce par tendance (Canada, 2020) :</strong> Le journal de bord a montré une augmentation lente de l’ondulation du courant DC sur 6 mois (1,2% → 1,8%). Inspection : self de lissage avec début de court-circuit entre spires. Remplacement avant panne majeure. Leçon : l’exploitation vigilante paie.
+        </div>
+
+        <!-- ==================== 6.3 ==================== -->
+        <h2 id="sec6_3">6.3 Maintenance préventive et conditionnelle appliquée au dépannage</h2>
+        <p>La maintenance est un outil de prévention des défauts. Les actions clés sont :</p>
+        <ul>
+            <li><strong>Maintenance préventive systématique</strong> : calendrier annuel (nettoyage des isolateurs, resserrage des connexions, test des batteries).</li>
+            <li><strong>Maintenance conditionnelle</strong> : analyse vibratoire des pompes, thermographie infrarouge, mesure des décharges partielles (IEC 60270).</li>
+            <li><strong>Gestion des pièces de rechange</strong> : stock critique (modules thyristors, cartes électroniques) pour réduire le MTTR.</li>
+            <li><strong>Formation des équipes</strong> : simulateur de défauts pour entraîner les opérateurs aux situations rares.</li>
+        </ul>
+        <div class="note">
+            <strong>🛠️ Note terrain n°3 – Panne évitée par maintenance conditionnelle (France, 2021) :</strong> Une analyse vibratoire a détecté une usure anormale des roulements d’une pompe de refroidissement. Remplacement programmé avant casse. Évite un arrêt imprévu.
+        </div>
+
+        <!-- ==================== 6.4 ==================== -->
+        <h2 id="sec6_4">6.4 Analyse des enregistreurs de défauts</h2>
+        <p>Les enregistreurs de défauts (échantillonnage typique 10 kHz) capturent les tensions et courants AC et DC avant, pendant et après un défaut. L’interprétation des formes d’onde est une compétence clé.</p>
+        <h3>6.4.1 Exemple de défaut de commutation LCC</h3>
+        <p>Signature typique : chute de tension AC sur une phase, creux de courant DC, angle d’extinction \(\gamma\) chutant en dessous de 10°.</p>
+        <div class="formula">
+            \(\gamma = \arccos\left(\cos\alpha - \frac{2 X_c I_d}{U_{di0}}\right)\)
+        </div>
+        <div class="note expert-note">
+            <strong>📈 Note terrain n°4 – Analyse d’un défaut de commutation (Chili, 2018) :</strong> L’enregistreur a montré un \(\gamma\) de 8° au lieu de 15°. Cause : réseau AC faible (court-circuit inférieur à 2×Pdc). Solution : ajout d’un STATCOM. Leçon : toujours vérifier la marge d’extinction.
+        </div>
+
+        <h3>6.4.2 Interprétation des harmoniques</h3>
+        <p>Un THD élevé côté AC ( > 2%) indique un désaccord des filtres ou une défaillance de vannes. Un THD côté DC anormal ( > 1%) peut provenir d’une self de lissage défaillante.</p>
+        <div class="note">
+            <strong>🎵 Note terrain n°5 – Harmonique 3e inattendu (France, 2019) :</strong> Un THD de 3,5% avec dominance du rang 3. Cause : saturation d’un transformateur due à un courant continu résiduel. Ajout d’un filtre de neutralisation. Leçon : analyser le spectre harmonique.
+        </div>
+
+        <!-- ==================== 6.5 ==================== -->
+        <h2 id="sec6_5">6.5 Défauts de commutation LCC</h2>
+        <p>Les défauts de commutation sont fréquents sur les convertisseurs LCC. Ils surviennent lorsque la tension inverse n’est pas suffisante pour éteindre le thyristor. Les causes principales :</p>
+        <ul>
+            <li>Tension AC trop basse (creux de tension réseau).</li>
+            <li>Angle \(\alpha\) trop grand (mauvaise consigne).</li>
+            <li>Marge \(\gamma\) insuffisante (< 10°).</li>
+            <li>Défaut de commande (impulsion manquante).</li>
+        </ul>
+        <div class="note expert-note">
+            <strong>⚡ Note terrain n°6 – Défaut de commutation répétitif (Afrique du Sud, 2020) :</strong> Le poste déclenchait toutes les 10 minutes. Analyse : la tension AC fluctuait entre 0,9 et 1,1 p.u. Le réglage de \(\gamma\) était fixe à 15°. Solution : réglage adaptatif (γ variable). Leçon : les réseaux faibles nécessitent un contrôle adaptatif.
+        </div>
+
+        <!-- ==================== 6.6 ==================== -->
+        <h2 id="sec6_6">6.6 Défauts internes des vannes (thyristors/IGBT)</h2>
+        <p>Les thyristors peuvent tomber en court-circuit (amorçage permanent) ou en circuit ouvert (non-amorçage). Les IGBT peuvent également claquer.</p>
+        <h3>6.6.1 Thyristor en court-circuit</h3>
+        <p>Signature : courant dans la branche anormalement élevé, tension aux bornes de la vanne nulle. Détection par surveillance de la tension individuelle des modules.</p>
+        <div class="formula">
+            Tension de vanne : \(U_{valve} = \sum_{i=1}^{N} U_{thy(i)}\)
+        </div>
+        <div class="note">
+            <strong>💥 Note terrain n°7 – Thyristor en court-circuit (Russie, 2019) :</strong> La surveillance a détecté une tension nulle sur un module. Remplacement en 2 heures. Leçon : la surveillance individuelle des thyristors est indispensable.
+        </div>
+
+        <h3>6.6.2 IGBT défaillant (VSC-MMC)</h3>
+        <p>Un IGBT en court-circuit est détecté par la chute de tension aux bornes du sous-module. Le module est shunté automatiquement.</p>
+        <div class="note expert-note">
+            <strong>🔌 Note terrain n°8 – IGBT grillé (Allemagne, 2022) :</strong> Un sous-module MMC a été automatiquement shunté. Le poste a continué à 99% de puissance. Remplacement lors de la maintenance suivante. Leçon : la redondance des modules MMC est un atout majeur.
+        </div>
+
+        <!-- ==================== 6.7 ==================== -->
+        <h2 id="sec6_7">6.7 Défauts sur la ligne DC (arc, court-circuit)</h2>
+        <p>Les défauts DC sont les plus critiques car ils ne sont pas auto-extincteurs. La détection repose sur les protections différentielles et les détecteurs d’arc optiques.</p>
+        <div class="note">
+            <strong>🔥 Note terrain n°9 – Arc DC persistant (Brésil, 2020) :</strong> Un arc sur la ligne DC a duré 300 ms car les protections AC ne l’ont pas vu. Ajout de détecteurs d’arc optiques. Temps d’extinction réduit à 5 ms. Leçon : les arcs DC nécessitent des détecteurs spécifiques.
+        </div>
+
+        <!-- ==================== 6.8 ==================== -->
+        <h2 id="sec6_8">6.8 Surtensions transitoires et parafoudres</h2>
+        <p>Les surtensions peuvent provenir de déconnexions de ligne, de la foudre ou de manœuvres. Les parafoudres ZnO doivent être vérifiés régulièrement (courant de fuite, compteur de décharge).</p>
+        <div class="note expert-note">
+            <strong>🌩️ Note terrain n°10 – Foudre sur ligne DC (Afrique, 2018) :</strong> Un coup de foudre a claqué 3 parafoudres. Les compteurs indiquaient 150 décharges (max 200). Remplacement. Leçon : surveiller les compteurs de décharge.
+        </div>
+
+        <!-- ==================== 6.9 ==================== -->
+        <h2 id="sec6_9">6.9 Défauts des transformateurs et selfs</h2>
+        <p>Les transformateurs de conversion peuvent subir des courts-circuits entre spires, des saturations, ou des échauffements excessifs. L’analyse DGA est primordiale.</p>
+        <div class="formula">
+            Taux de gaz : \(R_{C2H2} = \frac{C2H2}{C2H4 + C2H2} > 0,3\) indique un défaut d’arc.
+        </div>
+        <div class="note">
+            <strong>🔄 Note terrain n°11 – Court-circuit entre spires (Chine, 2018) :</strong> DGA : acétylène à 50 ppm. Inspection : défaut d’isolation. Rebobinage. Coût 4 M€. Leçon : la DGA trimestrielle sauve des transformateurs.
+        </div>
+
+        <!-- ==================== 6.10 ==================== -->
+        <h2 id="sec6_10">6.10 Défauts des systèmes auxiliaires</h2>
+        <p>Les pannes des systèmes auxiliaires (refroidissement, alimentation, climatisation) peuvent entraîner des arrêts. La redondance N+1 est obligatoire.</p>
+        <div class="note expert-note">
+            <strong>💧 Note terrain n°12 – Panne de pompe (Brésil, 2017) :</strong> La pompe principale a lâché, la pompe de secours a démarré automatiquement. Aucun arrêt. Leçon : tester les secours mensuellement.
+        </div>
+
+        <!-- ==================== 6.11 ==================== -->
+        <h2 id="sec6_11">6.11 Procédures de diagnostic rapide</h2>
+        <p>Arbre de décision pour le dépannage :</p>
+        <ul>
+            <li><strong>Défaut électrique ?</strong> → consulter les enregistreurs de défauts.</li>
+            <li><strong>Alarme thermique ?</strong> → thermographie, vérifier les ventilateurs.</li>
+            <li><strong>Alarme communication ?</strong> → tester les fibres optiques.</li>
+            <li><strong>Alarme eau ?</strong> → vérifier conductivité, débit, pressions.</li>
+        </ul>
+        <div class="note">
+            <strong>⏱️ Note terrain n°13 – Diagnostic rapide (Inde, 2019) :</strong> Une alarme de déséquilibre de courant a été résolue en 20 minutes en suivant l’arbre de décision (fibre optique déconnectée). Leçon : une procédure structurée réduit le MTTR.
+        </div>
+
+        <!-- ==================== 6.12 NOTES DE TERRAIN (20 CAS) ==================== -->
+        <h2 id="sec6_12">6.12 Recueil des notes de terrain – 20 cas détaillés</h2>
+        <div class="note">
+            <strong>#14 – Défaut de synchronisation GPS (Chine, 2021) :</strong> Le poste a perdu la référence de temps, provoquant des erreurs de mesure. Ajout d’une horloge rubidium redondante.
+        </div>
+        <div class="note expert-note">
+            <strong>#15 – Carte de régulation grillée (France, 2020) :</strong> Obsolescence des composants. Rétrofit complet du système MACH. Coût 2 M€.
+        </div>
+        <div class="note">
+            <strong>#16 – Rupture de câble DC (Brésil, 2022) :</strong> Câble aérien rompu par une tempête. Inspection par drone mise en place.
+        </div>
+        <div class="note expert-note">
+            <strong>#17 – Incendie de transformateur (Inde, 2018) :</strong> Extinction automatique au gaz inerte. Dommages limités. Leçon : système d’extinction obligatoire.
+        </div>
+        <div class="note">
+            <strong>#18 – Choc électrique (technicien, 2019) :</strong> Consignation insuffisante → arc. Depuis, cadenas et formation renforcée.
+        </div>
+        <div class="note expert-note">
+            <strong>#19 – Rongeurs (France, 2019) :</strong> Câbles de commande grignotés → pannes. Conduits métalliques.
+        </div>
+        <div class="note">
+            <strong>#20 – Fuite de SF6 (Suède, 2020) :</strong> Disjoncteur GIS, alarme de basse pression. Fuite réparée.
+        </div>
+        <div class="note expert-note">
+            <strong>#21 – Saturation géomagnétique (Chine, 2019) :</strong> Orage solaire → courant continu induit → transformateur saturé. Ajout d’un compensateur.
+        </div>
+        <div class="note">
+            <strong>#22 – Défaut de la carte IHM (Italie, 2021) :</strong> L’interface homme-machine a planté. Migration vers IHM web redondante.
+        </div>
+
+        <!-- ==================== 6.13 ABRÉVIATIONS ==================== -->
+        <h2 id="sec6_13">6.13 Liste des abréviations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div><strong>MTTR</strong> : Mean Time To Repair<br><strong>THD</strong> : Total Harmonic Distortion<br><strong>DGA</strong> : Dissolved Gas Analysis<br><strong>GIS</strong> : Gas Insulated Switchgear</div>
+            <div><strong>IGBT</strong> : Insulated Gate Bipolar Transistor<br><strong>LTT</strong> : Light Triggered Thyristor<br><strong>MMC</strong> : Modular Multilevel Converter<br><strong>SCADA</strong> : Supervisory Control And Data Acquisition</div>
+        </div>
+
+        <!-- ==================== 6.14 RÉFÉRENCES ==================== -->
+        <h2 id="sec6_14">6.14 Références bibliographiques et normatives</h2>
+        <ul>
+            <li><strong>IEC 60633:2019</strong> – Terminologie.</li>
+            <li><strong>IEC 60700-2:2016</strong> – Essais de maintenance.</li>
+            <li><strong>IEC 60270:2015</strong> – Mesure des décharges partielles.</li>
+            <li><strong>IEC 60599:2015</strong> – Interprétation des gaz dissous.</li>
+            <li><strong>IEC 61803:2020</strong> – Détermination des pertes.</li>
+            <li><strong>CIGRÉ TB 683 (2017)</strong> – Maintenance des vannes LCC.</li>
+            <li><strong>CIGRÉ TB 859 (2021)</strong> – Défaillances des transformateurs.</li>
+            <li><strong>CIGRÉ TB 916 (2023)</strong> – Fiabilité des systèmes VSC.</li>
+            <li><strong>Hitachi Energy</strong> – « HVDC Troubleshooting Guide », 2024.</li>
+            <li><strong>Siemens Energy</strong> – « HVDC PLUS Fault Analysis », 2024.</li>
+        </ul>
+
+        <footer>
+            <i class="far fa-copyright"></i> Chapitre 6 – Version enrichie – Rédigé par <strong>Mr. TSAMDA, A – Electrical engineer</strong> – Contact : <a href="mailto:a.tsamda@gmail.com">a.tsamda@gmail.com</a> – LinkedIn @tsamda – Document libre pour usage technique et impression A4.
+        </footer>
+    </div>
+</div>
+</body>
+</html>
